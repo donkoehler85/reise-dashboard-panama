@@ -244,6 +244,10 @@
                 <i data-lucide="phone" class="w-4 h-4"></i>
                 <span>Wichtige Telefonnummern</span>
             </button>
+            <button onclick="switchTab('tickets')" id="tab-btn-tickets" class="flex-1 min-w-[170px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-sand-100">
+                <i data-lucide="ticket" class="w-4 h-4"></i>
+                <span>Tickets & Ausflüge</span>
+            </button>
         </div>
 
         <!-- TAB 1: KARTE & ZEITSTRAHL -->
@@ -633,7 +637,16 @@
             </div>
         </div>
 
-    </main>
+        <!-- TAB 5: TICKETS & AUSFLÜGE -->
+        <div id="tab-content-tickets" class="hidden space-y-6">
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3">
+                <i data-lucide="info" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                <p class="text-xs sm:text-sm text-amber-900">QR-Codes werden aus der hinterlegten Buchungsnummer generiert. Buchungsnummern im Code unter <strong>TICKETS</strong> eintragen – QR erscheint automatisch.</p>
+            </div>
+            <div id="tickets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Wird per JS gerendert -->
+            </div>
+        </div>
 
     <!-- Footer -->
     <footer class="bg-white border-t border-sand-200 mt-12 py-5">
@@ -937,6 +950,92 @@
         ];
 
         // Google Maps Links für Sonder-Etappen (Ankunft, Inlandsflug, Abreise)
+
+        // ============================================================
+        // TICKETS & AUSFLÜGE
+        // bookingRef: Buchungsnummer eintragen → QR wird automatisch generiert
+        // persons: Wer hat dieses Ticket
+        // ============================================================
+        const TICKETS = [
+            {
+                id: 'ticket-1',
+                category: 'Flug',
+                icon: 'plane',
+                color: 'sky',
+                title: 'Hinflug FRA → PTY',
+                date: 'Fr. 18.12.2026',
+                details: 'Frankfurt (FRA) → Panama City Tocumen (PTY) · Abflug ca. 13:00 Uhr',
+                persons: ['Daniel', 'Miriam', 'Kinder'],
+                bookingRef: '',
+                bookingLabel: 'PNR / Buchungscode',
+                bookingPlaceholder: 'z.B. ABC123'
+            },
+            {
+                id: 'ticket-2',
+                category: 'Flug',
+                icon: 'plane',
+                color: 'sky',
+                title: 'Rückflug PTY → FRA',
+                date: 'Fr. 08.01.2027',
+                details: 'Panama City Tocumen (PTY) → Frankfurt (FRA) · Abflug 10:00 Uhr',
+                persons: ['Daniel', 'Miriam', 'Kinder'],
+                bookingRef: '',
+                bookingLabel: 'PNR / Buchungscode',
+                bookingPlaceholder: 'z.B. ABC123'
+            },
+            {
+                id: 'ticket-3',
+                category: 'Flug',
+                icon: 'plane-takeoff',
+                color: 'sky',
+                title: 'Inlandsflug DAV → PTY',
+                date: 'Sa. 02.01.2027',
+                details: 'David (DAV) → Panama City (PTY) · Air Panama · morgens',
+                persons: ['Daniel', 'Miriam', 'Kinder'],
+                bookingRef: '',
+                bookingLabel: 'Air Panama Buchungsnr.',
+                bookingPlaceholder: 'z.B. AP-12345'
+            },
+            {
+                id: 'ticket-4',
+                category: 'Mietwagen',
+                icon: 'car',
+                color: 'amber',
+                title: 'Mietwagen Panama',
+                date: '19.12.2026 – 02.01.2027',
+                details: 'Übernahme Sa. 19.12. am Flughafen PTY · Rückgabe Sa. 02.01. in David',
+                persons: ['Daniel (Fahrer)'],
+                bookingRef: '',
+                bookingLabel: 'Mietvertrag / Buchungsnr.',
+                bookingPlaceholder: 'z.B. RES-987654'
+            },
+            {
+                id: 'ticket-5',
+                category: 'Tour',
+                icon: 'waves',
+                color: 'teal',
+                title: 'Isla Coiba Schnorchel-Tour',
+                date: 'ca. 24.–26.12.2026',
+                details: 'Nationalpark Isla Coiba · ab Santa Catalina · Park Fee 40 USD p.P.',
+                persons: ['Daniel', 'Miriam', 'Kinder'],
+                bookingRef: '',
+                bookingLabel: 'Tour-Buchungsnr.',
+                bookingPlaceholder: 'z.B. COIBA-001'
+            },
+            {
+                id: 'ticket-6',
+                category: 'Tour',
+                icon: 'sailboat',
+                color: 'teal',
+                title: 'San Blas Inseln Tour (Lynda)',
+                date: '04.01. – 06.01.2027',
+                details: '2 Nächte · 4x4 Transfer + Boot · Guna Yala · gebucht über Lynda · gesamt 1.800 USD',
+                persons: ['Daniel', 'Miriam', 'Kinder'],
+                bookingRef: '',
+                bookingLabel: 'Bestätigungs-Nr. (Lynda)',
+                bookingPlaceholder: 'z.B. SANBLAS-2027'
+            }
+        ];
         const SPECIAL_MAPS_LINKS = {
             arrival: 'https://www.google.com/maps/search/?api=1&query=Aeropuerto+Internacional+de+Tocumen+Panama',
             domesticFlight: 'https://www.google.com/maps/search/?api=1&query=Enrique+Malek+International+Airport+David+Panama',
@@ -1071,7 +1170,7 @@
          * ============================================================================
          */
         function switchTab(tabName) {
-            const tabs = ['route', 'costs', 'deadlines', 'phone'];
+            const tabs = ['route', 'costs', 'deadlines', 'phone', 'tickets'];
             tabs.forEach(t => {
                 const btn = document.getElementById(`tab-btn-${t}`);
                 const content = document.getElementById(`tab-content-${t}`);
@@ -1726,6 +1825,73 @@
             renderTimeline();
             renderMap();
             renderCostsAndDeadlines();
+            renderTickets();
+            lucide.createIcons();
+        }
+
+        function renderTickets() {
+            const grid = document.getElementById('tickets-grid');
+            if (!grid) return;
+
+            const colorMap = {
+                sky:   { border: 'border-sky-200',   header: 'bg-sky-50 border-sky-200',   icon: 'text-sky-700',   badge: 'bg-sky-100 text-sky-800',   btn: 'bg-sky-600 hover:bg-sky-700' },
+                amber: { border: 'border-amber-200', header: 'bg-amber-50 border-amber-200', icon: 'text-amber-700', badge: 'bg-amber-100 text-amber-800', btn: 'bg-amber-600 hover:bg-amber-700' },
+                teal:  { border: 'border-teal-200',  header: 'bg-teal-50 border-teal-200',  icon: 'text-teal-700',  badge: 'bg-teal-100 text-teal-800',  btn: 'bg-teal-600 hover:bg-teal-700' },
+            };
+
+            grid.innerHTML = TICKETS.map(t => {
+                const c = colorMap[t.color] || colorMap.sky;
+                const persons = t.persons.map(p =>
+                    `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">${escapeHtml(p)}</span>`
+                ).join('');
+
+                // QR via Google Charts API (kostenlos, kein Key nötig)
+                const qrContent = t.bookingRef.trim()
+                    ? encodeURIComponent(t.bookingRef.trim())
+                    : encodeURIComponent('Buchungsnummer fehlt – ' + t.title);
+                const qrUrl = `https://chart.googleapis.com/chart?chs=180x180&cht=qr&chl=${qrContent}&choe=UTF-8`;
+                const hasRef = t.bookingRef.trim().length > 0;
+
+                return `
+                    <div class="bg-white rounded-2xl border ${c.border} shadow-sm overflow-hidden flex flex-col">
+                        <div class="px-4 py-3 ${c.header} border-b flex items-center gap-2">
+                            <i data-lucide="${t.icon}" class="w-4 h-4 ${c.icon} shrink-0"></i>
+                            <div class="min-w-0">
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${c.badge}">${escapeHtml(t.category)}</span>
+                                <h3 class="font-bold text-slate-900 text-sm mt-0.5 leading-tight">${escapeHtml(t.title)}</h3>
+                            </div>
+                        </div>
+                        <div class="p-4 flex flex-col gap-3 flex-1">
+                            <div>
+                                <p class="text-xs font-semibold text-slate-700">📅 ${escapeHtml(t.date)}</p>
+                                <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">${escapeHtml(t.details)}</p>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-1">Personen</p>
+                                <div class="flex flex-wrap gap-1">${persons}</div>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-1">${escapeHtml(t.bookingLabel)}</p>
+                                ${hasRef
+                                    ? `<p class="text-sm font-bold text-slate-900 font-mono tracking-wider">${escapeHtml(t.bookingRef)}</p>`
+                                    : `<p class="text-xs text-slate-400 italic">Noch nicht eingetragen – im Code ergänzen</p>`
+                                }
+                            </div>
+                            <div class="flex items-center justify-center pt-1">
+                                ${hasRef
+                                    ? `<div class="text-center">
+                                        <img src="${qrUrl}" alt="QR Code ${escapeHtml(t.title)}" class="w-36 h-36 mx-auto rounded-xl border border-slate-200 shadow-sm" loading="lazy">
+                                        <p class="text-[10px] text-slate-400 mt-1">QR für ${escapeHtml(t.bookingRef)}</p>
+                                       </div>`
+                                    : `<div class="w-36 h-36 rounded-xl border-2 border-dashed border-slate-200 flex items-center justify-center text-slate-300">
+                                        <i data-lucide="qr-code" class="w-10 h-10"></i>
+                                       </div>`
+                                }
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
             lucide.createIcons();
         }
 
