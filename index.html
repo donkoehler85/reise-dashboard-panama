@@ -100,6 +100,20 @@
             box-shadow: 0 0 0 6px rgba(217, 119, 6, 0.25), 0 8px 18px rgba(0, 0, 0, 0.35);
         }
 
+        .gas-pin {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            background-color: #dc2626;
+            color: #ffffff;
+            font-size: 13px;
+            border: 2px solid #ffffff;
+            box-shadow: 0 2px 8px rgba(220, 38, 38, 0.45);
+        }
+
         /* Timeline Verbindungslinie */
         .timeline-line::before {
             content: '';
@@ -314,6 +328,10 @@
                             <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
                             Gesamte Route
                         </button>
+                        <button id="gas-toggle-btn" onclick="toggleGasStations()" class="text-xs font-semibold text-red-700 hover:text-red-800 bg-red-50 hover:bg-red-100 border border-red-200 px-3 py-1.5 rounded-xl transition-colors flex items-center gap-1.5">
+                            <span>⛽</span>
+                            <span id="gas-toggle-label">Tankstellen aus</span>
+                        </button>
                     </div>
 
                     <div class="relative w-full h-[320px] sm:h-[490px] lg:h-[560px] z-10">
@@ -353,6 +371,7 @@
                             <span class="flex items-center gap-1.5"><span class="w-5 border-t-[3px] border-solid border-jungle-700 inline-block"></span> Mietwagen (19.12.–02.01.)</span>
                             <span class="flex items-center gap-1.5"><span class="w-5 border-t-[3px] border-dashed border-ocean-600 inline-block"></span> Flug / Transfer / Boot</span>
                             <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-600 inline-block"></span> Aktiv gewählt</span>
+                            <span class="flex items-center gap-1.5"><span class="text-sm">⛽</span> Tankstelle (anklicken → Maps)</span>
                         </div>
                         <span class="text-[11px] text-slate-400">Pins anklicken</span>
                     </div>
@@ -823,10 +842,65 @@
             { nr: '16', category: 'Sprit', note: 'Sprit (Platzhalter / variabel)', amount: 0.00, paid: 0.00, open: 0.00 }
         ];
 
+        // Tankstellen entlang der Mietwagen-Route
+        const GAS_STATIONS = [
+            {
+                id: 'gas-1', name: 'Delta La Chorrera', brand: 'Delta',
+                location: 'La Chorrera, Panama Oeste',
+                lat: 8.879, lng: -79.782,
+                note: 'Erste Tankstelle ~35 km nach Panama City auf der Interamericana – ideal vor El Valle',
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Delta+Gasolinera+La+Chorrera+Panama'
+            },
+            {
+                id: 'gas-2', name: 'Puma San Carlos', brand: 'Puma',
+                location: 'San Carlos, Panama Oeste',
+                lat: 8.483, lng: -80.038,
+                note: 'Wichtiger Halt vor der Abbiegung nach El Valle de Antón (~15 km entfernt)',
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Puma+Gasolinera+San+Carlos+Panama'
+            },
+            {
+                id: 'gas-3', name: 'Texaco Santiago', brand: 'Texaco',
+                location: 'Santiago de Veraguas',
+                lat: 8.099, lng: -80.985,
+                note: '⚠️ Volltanken! Letzte Tankstelle vor Santa Catalina – danach ca. 50 km Küstenstraße ohne Tankstelle',
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Texaco+Gasolinera+Santiago+Veraguas+Panama'
+            },
+            {
+                id: 'gas-4', name: 'Delta Soná', brand: 'Delta',
+                location: 'Soná, Veraguas',
+                lat: 7.983, lng: -81.333,
+                note: 'Alternative auf der Route Santiago → Soná → Santa Catalina',
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Gasolinera+Sona+Veraguas+Panama'
+            },
+            {
+                id: 'gas-5', name: 'Texaco Aguadulce', brand: 'Texaco',
+                location: 'Aguadulce, Coclé',
+                lat: 8.238, lng: -80.552,
+                note: 'Halbzeit-Halt auf der langen Strecke Santiago → David (~100 km bis David)',
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Texaco+Gasolinera+Aguadulce+Cocle+Panama'
+            },
+            {
+                id: 'gas-6', name: 'Puma David', brand: 'Puma',
+                location: 'David, Chiriquí',
+                lat: 8.428, lng: -82.432,
+                note: 'Erste Tankstelle beim Einfahren nach David – vor Fahrt zur Playa La Barqueta (25 km)',
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Puma+Gasolinera+David+Chiriqui+Panama'
+            },
+            {
+                id: 'gas-7', name: 'Delta David Centro', brand: 'Delta',
+                location: 'David Centro, Chiriquí',
+                lat: 8.433, lng: -82.429,
+                note: 'Tanken vor Mietwagen-Abgabe (02.01.) oder vor Rückfahrt Richtung Osten',
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Delta+Gasolinera+David+Centro+Chiriqui+Panama'
+            }
+        ];
+
         // Globaler Zustand
         let stops = [];
         let activeStopId = 'stop-1';
         let costStatusFilter = 'ALL';
+        let gasStationsVisible = true;
+        let gasStationsLayer = null;
         let map = null;
         let markersLayer = null;
         let routeLayers = [];
@@ -915,6 +989,58 @@
             }).addTo(map);
 
             markersLayer = L.layerGroup().addTo(map);
+            gasStationsLayer = L.layerGroup().addTo(map);
+        }
+
+        function renderGasStations() {
+            if (!gasStationsLayer) return;
+            gasStationsLayer.clearLayers();
+            if (!gasStationsVisible) return;
+
+            GAS_STATIONS.forEach(gs => {
+                const icon = L.divIcon({
+                    className: 'custom-div-icon',
+                    html: `<div class="gas-pin">⛽</div>`,
+                    iconSize: [26, 26],
+                    iconAnchor: [13, 13],
+                    popupAnchor: [0, -15]
+                });
+
+                const popupHtml = `
+                    <div class="min-w-[220px]">
+                        <div class="flex items-center gap-1.5 mb-1">
+                            <span class="px-2 py-0.5 text-[10px] font-bold bg-red-100 text-red-800 rounded">⛽ Tankstelle</span>
+                            <span class="px-2 py-0.5 text-[10px] font-semibold bg-slate-100 text-slate-700 rounded">${escapeHtml(gs.brand)}</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(gs.name)}</h4>
+                        <p class="text-xs font-medium text-slate-600">${escapeHtml(gs.location)}</p>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">${escapeHtml(gs.note)}</p>
+                        <a href="${escapeHtml(gs.mapsUrl)}" target="_blank" rel="noopener noreferrer"
+                           class="mt-2.5 w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition-colors"
+                           style="color:#ffffff !important; text-decoration:none;">
+                            In Google Maps öffnen ↗
+                        </a>
+                    </div>
+                `;
+
+                L.marker([gs.lat, gs.lng], { icon })
+                    .bindPopup(popupHtml)
+                    .addTo(gasStationsLayer);
+            });
+        }
+
+        function toggleGasStations() {
+            gasStationsVisible = !gasStationsVisible;
+            renderGasStations();
+            const btn = document.getElementById('gas-toggle-btn');
+            const lbl = document.getElementById('gas-toggle-label');
+            if (gasStationsVisible) {
+                btn.className = btn.className.replace('bg-slate-100 border-slate-200 text-slate-500', 'bg-red-50 border-red-200 text-red-700');
+                lbl.textContent = 'Tankstellen aus';
+            } else {
+                btn.className = btn.className.replace('bg-red-50 border-red-200 text-red-700', 'bg-slate-100 border-slate-200 text-slate-500');
+                lbl.textContent = 'Tankstellen ein';
+            }
         }
 
         function renderMap() {
@@ -1002,6 +1128,7 @@
             });
 
             updateMapOverlayCard();
+            renderGasStations();
         }
 
         function fitMapToRoute() {
