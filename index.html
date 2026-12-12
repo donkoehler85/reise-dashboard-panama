@@ -1099,6 +1099,8 @@
                 const nights = calculateNights(stop.startDate, stop.endDate);
                 const costFormatted = formatEurUsd(stop.costAmount);
                 const mapsUrl = getGoogleMapsUrl(stop);
+
+                const popupHtml = `
                     <div class="min-w-[235px]">
                         <div class="flex items-center justify-between gap-2 mb-1">
                             <span class="px-2 py-0.5 text-[10px] font-bold bg-jungle-100 text-jungle-800 rounded">Station ${index + 1}</span>
