@@ -784,6 +784,7 @@
                 paymentNote: '107,00 € bezahlt',
                 cancellation: 'Kostenlos stornierbar bis 13.12.2026',
                 deadlineStatus: 'urgent',
+                websiteUrl: 'https://www.riande.com/aeropuerto',
                 activities: 'Ankunft am Aeropuerto Internacional de Tocumen (PTY) am Fr. 18.12.2026 um 20:37 Uhr. Kurzer Transfer zum Flughafenhotel (1 Nacht).'
             },
             {
@@ -804,6 +805,7 @@
                 paymentNote: '357,58 € All Inclusive bezahlt',
                 cancellation: 'Kostenlos stornierbar vor 14:59 Uhr am 18. Dez. 2026',
                 deadlineStatus: 'warning',
+                websiteUrl: 'https://www.summitpanama.com',
                 activities: 'Übernahme Mietwagen am Sa. 19.12. Aufenthalt im Regenwald-Resort nahe Panamakanal & Soberanía Nationalpark (2 Nächte, All Inclusive).'
             },
             {
@@ -824,6 +826,7 @@
                 paymentNote: '266,00 € gesamt (143,85 € bezahlt / 122,15 € offen)',
                 cancellation: 'Kostenlos stornierbar bis 23:59 Uhr am 13. Dez. 2026',
                 deadlineStatus: 'urgent',
+                websiteUrl: 'https://www.cabanasloscolibris.com',
                 activities: 'Fahrt in den Vulkankrater von El Valle de Antón (2 Nächte). Wanderungen, Wasserfälle und Natur-Ecolodge.'
             },
             {
@@ -844,6 +847,7 @@
                 paymentNote: '1.575,00 € / 1.723 USD bezahlt + 36,00 € (40 USD) Coiba Park Fee offen',
                 cancellation: 'Kostenlos stornierbar bis 21.11.2026 (Frist abgelaufen)',
                 deadlineStatus: 'expired',
+                websiteUrl: 'https://www.catalinashideaway.com',
                 activities: 'Weihnachten am Pazifik (4 Nächte)! Ausflüge zum Schnorcheln & Tauchen im Nationalpark Isla Coiba sowie Strände in Santa Catalina.'
             },
             {
@@ -864,6 +868,7 @@
                 paymentNote: '1.108,00 € / 1.290 USD (215 USD/Tag) bar bei Paul vor Ort',
                 cancellation: 'Vor-Ort-Vereinbarung (Las Olas Appartment)',
                 deadlineStatus: 'info',
+                websiteUrl: 'https://www.lasolasbeachresort.com',
                 activities: 'Silvester & Jahreswechsel direkt am Pazifikstrand Playa La Barqueta bei David (6 Nächte). Mietwagen-Abgabe am Sa. 02.01.'
             },
             {
@@ -884,6 +889,7 @@
                 paymentNote: '303,54 € bezahlt am 08.06. per KK MM',
                 cancellation: 'Kostenlos stornierbar bis 23:59 Uhr am 31. Dezember 2026',
                 deadlineStatus: 'warning',
+                websiteUrl: 'https://www.riu.com/de/hotel/panama/panama-city/hotel-riu-plaza-panama/',
                 activities: 'Sa. 02.01. morgens Inlandsflug von David nach Panama City. Check-in im Riu Plaza Panamá (2 Nächte), Altstadt Casco Viejo & Skyline.'
             },
             {
@@ -904,6 +910,7 @@
                 paymentNote: '400,00 € Anzahlung Lynda bezahlt + 1.148,00 € Rest + 46,00 € Fee offen (gesamt 1.800 USD)',
                 cancellation: 'Tourbuchung über Lynda (Restzahlung + Entrance Fee offen)',
                 deadlineStatus: 'warning',
+                websiteUrl: 'https://www.sanblastrip.com',
                 activities: '2 Nächte Paradies auf den San Blas Inseln (Guna Yala): Inselhopping, Kristallwasser, Korallenriffe & Guna-Kultur.'
             },
             {
@@ -924,6 +931,7 @@
                 paymentNote: 'Offen: 294,28 € bis zum 29. Dezember 2026 überweisen!',
                 cancellation: 'Kostenlos stornierbar bis 23:59 Uhr am 31. Dezember 2026',
                 deadlineStatus: 'urgent',
+                websiteUrl: 'https://www.riu.com/de/hotel/panama/panama-city/hotel-riu-plaza-panama/',
                 activities: 'Letzte 2 Nächte in Panama City vor der Heimreise. Abflug am Fr. 08.01.2027 um 10:00 Uhr ab Aeropuerto Internacional de Tocumen (PTY).'
             }
         ];
@@ -1469,10 +1477,16 @@
 
                         <!-- Google Maps Link direkt in der Stationskarte -->
                         <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
-                            <a href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-ocean-50 hover:bg-ocean-100 text-ocean-700 text-xs font-semibold border border-sky-200 transition-colors">
-                                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
-                                <span>In Google Maps öffnen ↗</span>
-                            </a>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <a href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-ocean-50 hover:bg-ocean-100 text-ocean-700 text-xs font-semibold border border-sky-200 transition-colors">
+                                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                                    <span>Google Maps ↗</span>
+                                </a>
+                                ${stop.websiteUrl ? `<a href="${escapeHtml(stop.websiteUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-jungle-50 hover:bg-jungle-100 text-jungle-700 text-xs font-semibold border border-jungle-200 transition-colors">
+                                    <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                                    <span>Homepage ↗</span>
+                                </a>` : ''}
+                            </div>
                             <span class="text-[11px] text-slate-500 truncate max-w-[200px]" title="${escapeHtml(stop.cancellation)}">
                                 ${escapeHtml(stop.cancellation)}
                             </span>
