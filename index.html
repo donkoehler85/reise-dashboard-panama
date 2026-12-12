@@ -639,10 +639,6 @@
 
         <!-- TAB 5: TICKETS & AUSFLÜGE -->
         <div id="tab-content-tickets" class="hidden space-y-6">
-            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3">
-                <i data-lucide="info" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
-                <p class="text-xs sm:text-sm text-amber-900">QR-Codes werden aus der hinterlegten Buchungsnummer generiert. Buchungsnummern im Code unter <strong>TICKETS</strong> eintragen – QR erscheint automatisch.</p>
-            </div>
             <div id="tickets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 <!-- Wird per JS gerendert -->
             </div>
@@ -1858,11 +1854,6 @@
                     `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">${escapeHtml(p)}</span>`
                 ).join('');
 
-                // QR via Google Charts API (kostenlos, kein Key nötig)
-                const qrContent = t.bookingRef.trim()
-                    ? encodeURIComponent(t.bookingRef.trim())
-                    : encodeURIComponent('Buchungsnummer fehlt – ' + t.title);
-                const qrUrl = `https://chart.googleapis.com/chart?chs=180x180&cht=qr&chl=${qrContent}&choe=UTF-8`;
                 const hasRef = t.bookingRef.trim().length > 0;
 
                 return `
@@ -1888,17 +1879,6 @@
                                 ${hasRef
                                     ? `<p class="text-sm font-bold text-slate-900 font-mono tracking-wider">${escapeHtml(t.bookingRef)}</p>`
                                     : `<p class="text-xs text-slate-400 italic">Noch nicht eingetragen – im Code ergänzen</p>`
-                                }
-                            </div>
-                            <div class="flex items-center justify-center pt-1">
-                                ${hasRef
-                                    ? `<div class="text-center">
-                                        <img src="${qrUrl}" alt="QR Code ${escapeHtml(t.title)}" class="w-36 h-36 mx-auto rounded-xl border border-slate-200 shadow-sm" loading="lazy">
-                                        <p class="text-[10px] text-slate-400 mt-1">QR für ${escapeHtml(t.bookingRef)}</p>
-                                       </div>`
-                                    : `<div class="w-36 h-36 rounded-xl border-2 border-dashed border-slate-200 flex items-center justify-center text-slate-300">
-                                        <i data-lucide="qr-code" class="w-10 h-10"></i>
-                                       </div>`
                                 }
                             </div>
                         </div>
