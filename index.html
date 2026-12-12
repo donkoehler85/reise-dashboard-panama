@@ -240,6 +240,10 @@
                 <span>Stornofristen & To-Dos</span>
                 <span class="px-1.5 py-0.5 text-[10px] font-bold bg-rose-500 text-white rounded-full">!</span>
             </button>
+            <button onclick="switchTab('phone')" id="tab-btn-phone" class="flex-1 min-w-[170px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-sand-100">
+                <i data-lucide="phone" class="w-4 h-4"></i>
+                <span>Wichtige Telefonnummern</span>
+            </button>
         </div>
 
         <!-- TAB 1: KARTE & ZEITSTRAHL -->
@@ -423,6 +427,209 @@
 
             <div id="deadlines-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <!-- Wird per JS befüllt -->
+            </div>
+        </div>
+
+        <!-- TAB 4: WICHTIGE TELEFONNUMMERN IN PANAMA -->
+        <div id="tab-content-phone" class="hidden space-y-6">
+
+            <div class="bg-ocean-50 border border-ocean-100 rounded-2xl p-4 flex items-start gap-3">
+                <i data-lucide="info" class="w-5 h-5 text-ocean-600 shrink-0 mt-0.5"></i>
+                <p class="text-xs sm:text-sm text-ocean-900">Alle Nummern gelten für Panama. Aus dem Ausland (z.&nbsp;B. vom deutschen Handy) vorwählen: <strong>+507</strong> vor der Ortsnummer.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+                <!-- Notruf & Rettung -->
+                <div class="bg-white rounded-2xl border border-red-200 shadow-sm overflow-hidden">
+                    <div class="px-4 py-3 bg-red-50 border-b border-red-200 flex items-center gap-2">
+                        <i data-lucide="siren" class="w-4 h-4 text-red-700"></i>
+                        <h3 class="font-bold text-red-800 text-sm">Notruf & Rettung</h3>
+                    </div>
+                    <ul class="divide-y divide-slate-100 text-sm">
+                        <li class="px-4 py-3 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="font-semibold text-slate-900">Polizei (Policía Nacional)</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Notruf landesweit</p>
+                            </div>
+                            <a href="tel:104" class="font-bold text-red-700 text-base hover:underline">104</a>
+                        </li>
+                        <li class="px-4 py-3 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="font-semibold text-slate-900">Feuerwehr (Bomberos)</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Notruf landesweit</p>
+                            </div>
+                            <a href="tel:103" class="font-bold text-red-700 text-base hover:underline">103</a>
+                        </li>
+                        <li class="px-4 py-3 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="font-semibold text-slate-900">Rettungsdienst (SINAPROC)</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Medizinischer Notfall</p>
+                            </div>
+                            <a href="tel:911" class="font-bold text-red-700 text-base hover:underline">911</a>
+                        </li>
+                        <li class="px-4 py-3 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="font-semibold text-slate-900">Einheitlicher Notruf</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Polizei / Feuerwehr / Rettung</p>
+                            </div>
+                            <a href="tel:911" class="font-bold text-red-700 text-base hover:underline">911</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Tourismus & Konsulat -->
+                <div class="bg-white rounded-2xl border border-ocean-200 shadow-sm overflow-hidden">
+                    <div class="px-4 py-3 bg-ocean-50 border-b border-ocean-200 flex items-center gap-2">
+                        <i data-lucide="landmark" class="w-4 h-4 text-ocean-700"></i>
+                        <h3 class="font-bold text-ocean-800 text-sm">Tourismus & Konsulat</h3>
+                    </div>
+                    <ul class="divide-y divide-slate-100 text-sm">
+                        <li class="px-4 py-3 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="font-semibold text-slate-900">Tourismus-Hotline (ATP)</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Autoridad de Turismo Panamá</p>
+                            </div>
+                            <a href="tel:+50722260000" class="font-bold text-ocean-700 text-base hover:underline">226-0000</a>
+                        </li>
+                        <li class="px-4 py-3 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="font-semibold text-slate-900">Dt. Botschaft Panama City</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Konsularischer Notfall</p>
+                            </div>
+                            <a href="tel:+50726392700" class="font-bold text-ocean-700 text-base hover:underline">+507 263-9270</a>
+                        </li>
+                        <li class="px-4 py-3 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="font-semibold text-slate-900">Dt. Auslandsvertretung (24h)</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Notfallnummer aus Panama</p>
+                            </div>
+                            <a href="tel:+493018170" class="font-bold text-ocean-700 text-base hover:underline">+49 30 1817-0</a>
+                        </li>
+                        <li class="px-4 py-3 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="font-semibold text-slate-900">Touristenpolizei (SENAFRONT)</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Für Touristen zuständig</p>
+                            </div>
+                            <a href="tel:+50722270000" class="font-bold text-ocean-700 text-base hover:underline">227-0000</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Gesundheit & Versicherung -->
+                <div class="bg-white rounded-2xl border border-emerald-200 shadow-sm overflow-hidden">
+                    <div class="px-4 py-3 bg-emerald-50 border-b border-emerald-200 flex items-center gap-2">
+                        <i data-lucide="heart-pulse" class="w-4 h-4 text-emerald-700"></i>
+                        <h3 class="font-bold text-emerald-800 text-sm">Gesundheit & Versicherung</h3>
+                    </div>
+                    <ul class="divide-y divide-slate-100 text-sm">
+                        <li class="px-4 py-3 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="font-semibold text-slate-900">Hospital Nacional Panama City</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Privatklinik, Englisch</p>
+                            </div>
+                            <a href="tel:+50720072000" class="font-bold text-emerald-700 text-base hover:underline">207-8100</a>
+                        </li>
+                        <li class="px-4 py-3 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="font-semibold text-slate-900">Clinica Hospital San Fernando</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Panama City</p>
+                            </div>
+                            <a href="tel:+50723051000" class="font-bold text-emerald-700 text-base hover:underline">305-6300</a>
+                        </li>
+                        <li class="px-4 py-3 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="font-semibold text-slate-900">Hospital Chiriquí (David)</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Nächstes Krankenhaus zu Las Olas</p>
+                            </div>
+                            <a href="tel:+50777480000" class="font-bold text-emerald-700 text-base hover:underline">774-0128</a>
+                        </li>
+                        <li class="px-4 py-3 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="font-semibold text-slate-900">ADAC Notruf (aus Panama)</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Auslands-Pannenhilfe & Rückholung</p>
+                            </div>
+                            <a href="tel:+498932020" class="font-bold text-emerald-700 text-base hover:underline">+49 89 320 20</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Mietwagen & Flughafen -->
+                <div class="bg-white rounded-2xl border border-amber-200 shadow-sm overflow-hidden">
+                    <div class="px-4 py-3 bg-amber-50 border-b border-amber-200 flex items-center gap-2">
+                        <i data-lucide="car" class="w-4 h-4 text-amber-700"></i>
+                        <h3 class="font-bold text-amber-800 text-sm">Mietwagen & Flughafen</h3>
+                    </div>
+                    <ul class="divide-y divide-slate-100 text-sm">
+                        <li class="px-4 py-3 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="font-semibold text-slate-900">Flughafen Tocumen (PTY)</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Internationaler Flughafen Panama City</p>
+                            </div>
+                            <a href="tel:+50723800000" class="font-bold text-amber-700 text-base hover:underline">238-2700</a>
+                        </li>
+                        <li class="px-4 py-3 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="font-semibold text-slate-900">Flughafen David (DAV)</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Enrique Malek International</p>
+                            </div>
+                            <a href="tel:+50772110841" class="font-bold text-amber-700 text-base hover:underline">721-1072</a>
+                        </li>
+                        <li class="px-4 py-3 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="font-semibold text-slate-900">Mietwagen-Notruf (allg.)</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Nummer aus Mietvertrag eintragen</p>
+                            </div>
+                            <span class="font-bold text-slate-400 text-sm italic">s. Mietvertrag</span>
+                        </li>
+                        <li class="px-4 py-3 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="font-semibold text-slate-900">Air Panama (Inlandsflug)</p>
+                                <p class="text-xs text-slate-500 mt-0.5">DAV → PTY am 02.01.</p>
+                            </div>
+                            <a href="tel:+50783160000" class="font-bold text-amber-700 text-base hover:underline">316-9000</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Nützliche Apps & Web -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden sm:col-span-2 lg:col-span-2">
+                    <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center gap-2">
+                        <i data-lucide="smartphone" class="w-4 h-4 text-slate-700"></i>
+                        <h3 class="font-bold text-slate-800 text-sm">Nützliche Infos für Panama</h3>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-100">
+                        <ul class="divide-y divide-slate-100 text-sm">
+                            <li class="px-4 py-3">
+                                <p class="font-semibold text-slate-900">Notrufnummer allgemein</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Wie in DE: <strong class="text-slate-700">911</strong> funktioniert für alle Notfälle</p>
+                            </li>
+                            <li class="px-4 py-3">
+                                <p class="font-semibold text-slate-900">Währung & Strom</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Balboa (PAB) = US-Dollar · Steckdosen Typ A/B (wie USA) · 110V</p>
+                            </li>
+                            <li class="px-4 py-3">
+                                <p class="font-semibold text-slate-900">Zeitzone</p>
+                                <p class="text-xs text-slate-500 mt-0.5">EST (UTC−5) · Im Dez./Jan. = Deutschland −6 Std.</p>
+                            </li>
+                        </ul>
+                        <ul class="divide-y divide-slate-100 text-sm">
+                            <li class="px-4 py-3">
+                                <p class="font-semibold text-slate-900">Trinkwasser</p>
+                                <p class="text-xs text-slate-500 mt-0.5">In Panama City Leitungswasser trinkbar · auf dem Land Flaschenwasser empfohlen</p>
+                            </li>
+                            <li class="px-4 py-3">
+                                <p class="font-semibold text-slate-900">Apotheken-Kette (Farmacia)</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Farmacias Arrocha & Metro weit verbreitet, oft 24h</p>
+                            </li>
+                            <li class="px-4 py-3">
+                                <p class="font-semibold text-slate-900">Sprache & SIM</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Spanisch · lokale SIM: Claro oder +Móvil (günstig, gute Abdeckung)</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
             </div>
         </div>
 
@@ -856,7 +1063,7 @@
          * ============================================================================
          */
         function switchTab(tabName) {
-            const tabs = ['route', 'costs', 'deadlines'];
+            const tabs = ['route', 'costs', 'deadlines', 'phone'];
             tabs.forEach(t => {
                 const btn = document.getElementById(`tab-btn-${t}`);
                 const content = document.getElementById(`tab-content-${t}`);
