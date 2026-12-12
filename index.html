@@ -955,10 +955,12 @@
                 const btn = document.getElementById(`tab-btn-${t}`);
                 const content = document.getElementById(`tab-content-${t}`);
                 if (t === tabName) {
-                    btn.className = 'flex-1 min-w-[170px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-jungle-700 text-white shadow-sm';
+                    btn.classList.remove('text-slate-600', 'hover:bg-sand-100');
+                    btn.classList.add('bg-jungle-700', 'text-white', 'shadow-sm');
                     content.classList.remove('hidden');
                 } else {
-                    btn.className = 'flex-1 min-w-[170px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-sand-100';
+                    btn.classList.remove('bg-jungle-700', 'text-white', 'shadow-sm');
+                    btn.classList.add('text-slate-600', 'hover:bg-sand-100');
                     content.classList.add('hidden');
                 }
             });
