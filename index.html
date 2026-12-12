@@ -457,8 +457,8 @@
             <div class="bg-white rounded-2xl border border-sand-200 shadow-sm overflow-hidden">
                 <div class="px-5 py-4 border-b border-sand-200 bg-sand-50/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <h3 class="font-bold text-slate-900 text-base">Detaillierte Kostenaufstellung (EUR)</h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Filterbar nach Kostenart oder Zahlungsstatus</p>
+                        <h3 class="font-bold text-slate-900 text-base">Detaillierte Kostenaufstellung (EUR / USD)</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Filterbar nach Kostenart oder Zahlungsstatus · USD-Umrechnung mit Kurs 1 € = $1,09</p>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
@@ -1095,10 +1095,8 @@
                 });
 
                 const nights = calculateNights(stop.startDate, stop.endDate);
-                const costFormatted = formatCurrency(stop.costAmount, stop.currency);
+                const costFormatted = formatEurUsd(stop.costAmount);
                 const mapsUrl = getGoogleMapsUrl(stop);
-
-                const popupHtml = `
                     <div class="min-w-[235px]">
                         <div class="flex items-center justify-between gap-2 mb-1">
                             <span class="px-2 py-0.5 text-[10px] font-bold bg-jungle-100 text-jungle-800 rounded">Station ${index + 1}</span>
@@ -1170,7 +1168,7 @@
             document.getElementById('overlay-title').textContent = `${stop.name} (${stop.location})`;
             document.getElementById('overlay-dates').textContent = `${formatDateWithWeekday(stop.startDate)} – ${formatDateWithWeekday(stop.endDate)} (${nights} ${nights === 1 ? 'Nacht' : 'Nächte'})`;
             document.getElementById('overlay-notes').textContent = stop.activities;
-            document.getElementById('overlay-cost').textContent = `Kosten: ${formatCurrency(stop.costAmount, stop.currency)}`;
+            document.getElementById('overlay-cost').innerHTML = `Kosten: ${formatEurUsd(stop.costAmount)}`;
             document.getElementById('overlay-status').innerHTML = getStatusBadgeHtml(stop.paymentStatus);
             document.getElementById('overlay-maps-link').href = getGoogleMapsUrl(stop);
         }
@@ -1304,7 +1302,7 @@
             stops.forEach((stop, index) => {
                 const isActive = stop.id === activeStopId;
                 const nights = calculateNights(stop.startDate, stop.endDate);
-                const costFormatted = formatCurrency(stop.costAmount, stop.currency);
+                const costFormatted = formatEurUsd(stop.costAmount);
                 const mapsUrl = getGoogleMapsUrl(stop);
 
                 // Einschub für Mietwagen-Start vor Station 2 & Inlandsflug vor Station 6
@@ -1489,9 +1487,9 @@
                             </span>
                         </td>
                         <td class="py-3 px-3 sm:px-4 font-semibold text-slate-900">${escapeHtml(item.note)}</td>
-                        <td class="py-3 px-3 sm:px-4 text-right font-bold text-slate-900 whitespace-nowrap">${formatCurrency(item.amount, 'EUR')}</td>
-                        <td class="hidden sm:table-cell py-3 px-4 text-right font-semibold text-emerald-700 whitespace-nowrap">${item.paid > 0 ? formatCurrency(item.paid, 'EUR') : '–'}</td>
-                        <td class="hidden sm:table-cell py-3 px-4 text-right font-bold ${item.open > 0 ? 'text-rose-600' : 'text-slate-400'} whitespace-nowrap">${item.open > 0 ? formatCurrency(item.open, 'EUR') : '0,00 €'}</td>
+                        <td class="py-3 px-3 sm:px-4 text-right font-bold text-slate-900 whitespace-nowrap">${formatEurUsd(item.amount)}</td>
+                        <td class="hidden sm:table-cell py-3 px-4 text-right font-semibold text-emerald-700 whitespace-nowrap">${item.paid > 0 ? formatEurUsd(item.paid) : '–'}</td>
+                        <td class="hidden sm:table-cell py-3 px-4 text-right font-bold ${item.open > 0 ? 'text-rose-600' : 'text-slate-400'} whitespace-nowrap">${item.open > 0 ? formatEurUsd(item.open) : '0,00 €'}</td>
                         <td class="py-3 px-3 sm:px-4 text-center whitespace-nowrap">${statusBadge}</td>
                     </tr>
                 `;
@@ -1501,9 +1499,9 @@
             tfoot.innerHTML = `
                 <tr>
                     <td class="py-3.5 px-3 sm:px-4" colspan="3">${isFiltered ? 'ZWISCHENSUMME (Gefiltert)' : 'TOTAL'}</td>
-                    <td class="py-3.5 px-3 sm:px-4 text-right whitespace-nowrap">${formatCurrency(sumAmount, 'EUR')}</td>
-                    <td class="hidden sm:table-cell py-3.5 px-4 text-right text-emerald-300 whitespace-nowrap">${formatCurrency(sumPaid, 'EUR')}</td>
-                    <td class="hidden sm:table-cell py-3.5 px-4 text-right text-amber-300 whitespace-nowrap">${formatCurrency(sumOpen, 'EUR')}</td>
+                    <td class="py-3.5 px-3 sm:px-4 text-right whitespace-nowrap">${formatEurUsd(sumAmount)}</td>
+                    <td class="hidden sm:table-cell py-3.5 px-4 text-right text-emerald-300 whitespace-nowrap">${formatEurUsd(sumPaid)}</td>
+                    <td class="hidden sm:table-cell py-3.5 px-4 text-right text-amber-300 whitespace-nowrap">${formatEurUsd(sumOpen)}</td>
                     <td class="py-3.5 px-3 sm:px-4 text-center text-xs font-medium text-jungle-100">${filteredItems.length} Pos.</td>
                 </tr>
             `;
@@ -1514,13 +1512,13 @@
             const paidEur = COST_ITEMS.reduce((acc, i) => acc + i.paid, 0);
             const openEur = COST_ITEMS.reduce((acc, i) => acc + i.open, 0);
 
-            document.getElementById('kpi-eur-total').textContent = formatCurrency(totalEur, 'EUR');
-            document.getElementById('kpi-eur-sub').textContent = `${formatCurrency(paidEur, 'EUR')} bezahlt`;
-            document.getElementById('kpi-open-total').textContent = formatCurrency(openEur, 'EUR');
+            document.getElementById('kpi-eur-total').innerHTML = formatEurUsd(totalEur);
+            document.getElementById('kpi-eur-sub').innerHTML = `${formatEurUsd(paidEur)} bezahlt`;
+            document.getElementById('kpi-open-total').innerHTML = formatEurUsd(openEur);
 
-            document.getElementById('cost-summary-total').textContent = formatCurrency(totalEur, 'EUR');
-            document.getElementById('cost-summary-paid').textContent = formatCurrency(paidEur, 'EUR');
-            document.getElementById('cost-summary-open').textContent = formatCurrency(openEur, 'EUR');
+            document.getElementById('cost-summary-total').innerHTML = formatEurUsd(totalEur);
+            document.getElementById('cost-summary-paid').innerHTML = formatEurUsd(paidEur);
+            document.getElementById('cost-summary-open').innerHTML = formatEurUsd(openEur);
 
             const paidPct = totalEur > 0 ? ((paidEur / totalEur) * 100).toFixed(1).replace('.', ',') : '0';
             const openPct = totalEur > 0 ? ((openEur / totalEur) * 100).toFixed(1).replace('.', ',') : '0';
@@ -1776,11 +1774,22 @@
             return `https://www.google.com/maps/search/?api=1&query=${query}`;
         }
 
+        const EUR_TO_USD = 1.09;
+
         function formatCurrency(amount, currency) {
             if (currency === 'USD') {
                 return '$' + Number(amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             }
             return Number(amount).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+        }
+
+        function toUsd(eurAmount) {
+            return '$' + (eurAmount * EUR_TO_USD).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+        }
+
+        function formatEurUsd(eurAmount) {
+            if (!eurAmount || eurAmount === 0) return '0,00 €';
+            return formatCurrency(eurAmount, 'EUR') + `<span class="text-slate-400 font-normal"> / ${toUsd(eurAmount)}</span>`;
         }
 
         function getStatusBadgeHtml(status) {
