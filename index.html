@@ -3,9 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#063f2e">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>Panama Reise-Dashboard Familie Köhler | 18.12.2026 – 08.01.2027</title>
 
     <!-- Tailwind CSS -->
@@ -100,20 +97,6 @@
             box-shadow: 0 0 0 6px rgba(217, 119, 6, 0.25), 0 8px 18px rgba(0, 0, 0, 0.35);
         }
 
-        .gas-pin {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 26px;
-            height: 26px;
-            border-radius: 6px;
-            background-color: #dc2626;
-            color: #ffffff;
-            font-size: 13px;
-            border: 2px solid #ffffff;
-            box-shadow: 0 2px 8px rgba(220, 38, 38, 0.45);
-        }
-
         /* Timeline Verbindungslinie */
         .timeline-line::before {
             content: '';
@@ -145,15 +128,6 @@
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
-
-        /* iOS Touch-Optimierungen */
-        .custom-scrollbar {
-            -webkit-overflow-scrolling: touch;
-            overscroll-behavior: contain;
-        }
-        button, a, [role="button"], select, input, textarea {
-            touch-action: manipulation;
-        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -163,46 +137,31 @@
 
     <!-- Header mit Navigations-Umschalter -->
     <header class="bg-jungle-900 text-white sticky top-0 z-40 shadow-md border-b border-jungle-800">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 flex flex-row items-center justify-between gap-2">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
             <!-- Titel & Untertitel -->
-            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-                <div class="bg-amber-500/20 border border-amber-400/30 text-amber-300 p-2 sm:p-2.5 rounded-xl shrink-0">
-                    <i data-lucide="palmtree" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+            <div class="flex items-center gap-3">
+                <div class="bg-amber-500/20 border border-amber-400/30 text-amber-300 p-2.5 rounded-xl shrink-0">
+                    <i data-lucide="palmtree" class="w-6 h-6"></i>
                 </div>
-                <div class="min-w-0">
+                <div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <h1 class="text-sm sm:text-xl font-bold tracking-tight text-white leading-tight truncate">
-                            <span class="hidden sm:inline">Panama Reise-Dashboard Familie Köhler</span>
-                            <span class="sm:hidden">Panama 🇵🇦 Familie Köhler</span>
-                        </h1>
+                        <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Panama Reise-Dashboard Familie Köhler</h1>
                     </div>
-                    <p class="text-[10px] sm:text-xs text-jungle-100/85 mt-0.5 truncate">
-                        18.12.2026 – 08.01.2027 · 21 Nächte
+                    <p class="text-xs text-jungle-100/85 mt-0.5">
+                        18.12.2026 – 08.01.2027 · 21 Nächte · Familie Köhler
                     </p>
                 </div>
             </div>
 
             <!-- Navigations-Umschalter & Aktionen -->
-            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-                <!-- Umschalter zwischen Hauptseite und Kosten-Manager -->
-                <nav class="inline-flex items-center bg-jungle-800/90 p-0.5 sm:p-1 rounded-xl border border-jungle-700" aria-label="Dashboard-Navigation">
-                    <span class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-jungle-900 shadow-xs">
-                        <i data-lucide="map" class="w-3.5 h-3.5 text-jungle-700"></i>
-                        <span class="hidden xs:inline sm:inline">Reiseplan</span>
-                    </span>
-                    <a href="./kosten.html" class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold text-amber-300 hover:text-jungle-950 hover:bg-amber-400 transition-all">
-                        <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
-                        <span class="hidden sm:inline">Kosten →</span>
-                    </a>
-                </nav>
-
+            <div class="flex flex-wrap items-center gap-2.5">
                 <!-- Station hinzufügen & Reset -->
-                <div class="flex items-center gap-1">
-                    <button onclick="openStopModal()" class="inline-flex items-center gap-1 px-2 sm:px-3 py-2 text-xs font-semibold text-white bg-jungle-700 hover:bg-jungle-600 border border-jungle-600 rounded-xl shadow-xs transition-colors">
+                <div class="flex items-center gap-1.5">
+                    <button onclick="openStopModal()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-jungle-700 hover:bg-jungle-600 border border-jungle-600 rounded-xl shadow-xs transition-colors">
                         <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                         <span class="hidden sm:inline">Station</span>
                     </button>
-                    <button onclick="openResetModal()" class="inline-flex items-center gap-1.5 px-2 py-2 text-xs font-medium text-jungle-100 bg-jungle-800 hover:bg-jungle-700 border border-jungle-700 rounded-xl transition-colors" title="Auf Originaldaten zurücksetzen">
+                    <button onclick="openResetModal()" class="inline-flex items-center gap-1.5 px-2.5 py-2 text-xs font-medium text-jungle-100 bg-jungle-800 hover:bg-jungle-700 border border-jungle-700 rounded-xl transition-colors" title="Auf Originaldaten zurücksetzen">
                         <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
                     </button>
                 </div>
@@ -211,77 +170,74 @@
     </header>
 
     <!-- Hauptbereich -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
         <!-- KPI-Leiste -->
-        <section class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4">
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <!-- KPI 1: Zeitraum & Flüge -->
-            <div class="bg-white p-3 sm:p-4 rounded-2xl border border-sand-200 shadow-sm flex items-start gap-2 sm:gap-3">
-                <div class="p-2 sm:p-2.5 bg-jungle-50 text-jungle-700 rounded-xl shrink-0">
-                    <i data-lucide="plane" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+            <div class="bg-white p-4 rounded-2xl border border-sand-200 shadow-sm flex items-start gap-3">
+                <div class="p-2.5 bg-jungle-50 text-jungle-700 rounded-xl shrink-0">
+                    <i data-lucide="plane" class="w-5 h-5"></i>
                 </div>
                 <div class="min-w-0">
-                    <p class="text-[10px] sm:text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Reisedauer</p>
-                    <p class="text-xs sm:text-base font-bold text-slate-900 mt-0.5">21 Nächte</p>
-                    <p class="text-[10px] sm:text-xs text-slate-500 mt-0.5 truncate">18.12. – 08.01.</p>
+                    <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Reisedauer & Flüge</p>
+                    <p class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">21 Nächte (22 Tage)</p>
+                    <p class="text-xs text-slate-500 mt-0.5 truncate">An 18.12. 20:37 · Ab 08.01. 10:00</p>
                 </div>
             </div>
 
             <!-- KPI 2: Gesamtkosten EUR -->
-            <div class="bg-white p-3 sm:p-4 rounded-2xl border border-sand-200 shadow-sm flex items-start gap-2 sm:gap-3">
-                <div class="p-2 sm:p-2.5 bg-emerald-50 text-emerald-700 rounded-xl shrink-0">
-                    <i data-lucide="euro" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+            <div class="bg-white p-4 rounded-2xl border border-sand-200 shadow-sm flex items-start gap-3">
+                <div class="p-2.5 bg-emerald-50 text-emerald-700 rounded-xl shrink-0">
+                    <i data-lucide="euro" class="w-5 h-5"></i>
                 </div>
                 <div class="min-w-0">
-                    <p class="text-[10px] sm:text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Gesamt</p>
-                    <p id="kpi-eur-total" class="text-xs sm:text-base font-bold text-slate-900 mt-0.5">10.726 €</p>
-                    <p id="kpi-eur-sub" class="text-[10px] sm:text-xs text-emerald-600 font-medium mt-0.5 truncate">7.912 € bezahlt</p>
+                    <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Gesamtkosten (EUR)</p>
+                    <p id="kpi-eur-total" class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">10.726,30 €</p>
+                    <p id="kpi-eur-sub" class="text-xs text-emerald-600 font-medium mt-0.5 truncate">7.911,87 € bezahlt</p>
                 </div>
             </div>
 
             <!-- KPI 3: Noch offen -->
-            <div class="bg-white p-3 sm:p-4 rounded-2xl border border-sand-200 shadow-sm flex items-start gap-2 sm:gap-3">
-                <div class="p-2 sm:p-2.5 bg-amber-50 text-amber-700 rounded-xl shrink-0">
-                    <i data-lucide="wallet" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+            <div class="bg-white p-4 rounded-2xl border border-sand-200 shadow-sm flex items-start gap-3">
+                <div class="p-2.5 bg-amber-50 text-amber-700 rounded-xl shrink-0">
+                    <i data-lucide="wallet" class="w-5 h-5"></i>
                 </div>
                 <div class="min-w-0">
-                    <p class="text-[10px] sm:text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Noch offen</p>
-                    <p id="kpi-open-total" class="text-xs sm:text-base font-bold text-slate-900 mt-0.5">2.814 €</p>
-                    <a href="./kosten.html" class="text-[10px] sm:text-xs text-amber-700 hover:text-amber-800 font-semibold mt-0.5 inline-flex items-center gap-1 underline decoration-amber-300">
-                        Verwalten →
+                    <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Noch offen (EUR)</p>
+                    <p id="kpi-open-total" class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">2.814,43 €</p>
+                    <a href="./kosten.html" class="text-xs text-amber-700 hover:text-amber-800 font-semibold mt-0.5 inline-flex items-center gap-1 underline decoration-amber-300">
+                        Im Kosten-Manager verwalten →
                     </a>
                 </div>
             </div>
 
             <!-- KPI 4: Wichtige Fristen -->
-            <div class="bg-white p-3 sm:p-4 rounded-2xl border border-rose-200 bg-rose-50/30 shadow-sm flex items-start gap-2 sm:gap-3">
-                <div class="p-2 sm:p-2.5 bg-rose-100 text-rose-700 rounded-xl shrink-0">
-                    <i data-lucide="bell-ring" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+            <div class="bg-white p-4 rounded-2xl border border-rose-200 bg-rose-50/30 shadow-sm flex items-start gap-3">
+                <div class="p-2.5 bg-rose-100 text-rose-700 rounded-xl shrink-0">
+                    <i data-lucide="bell-ring" class="w-5 h-5"></i>
                 </div>
                 <div class="min-w-0">
-                    <p class="text-[10px] sm:text-[11px] font-semibold text-rose-600 uppercase tracking-wider">Fristen</p>
-                    <p class="text-xs sm:text-base font-bold text-slate-900 mt-0.5">13.12. & 29.12.</p>
-                    <p class="text-[10px] sm:text-xs text-rose-700 font-medium mt-0.5 truncate">Storno & Zahlung</p>
+                    <p class="text-[11px] font-semibold text-rose-600 uppercase tracking-wider">Wichtige Fristen</p>
+                    <p class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">13.12. & 29.12.2026</p>
+                    <p class="text-xs text-rose-700 font-medium mt-0.5 truncate">Storno-Limits & Überweisung</p>
                 </div>
             </div>
         </section>
 
         <!-- Interne Navigations-Tabs -->
-        <div class="bg-white p-1.5 rounded-2xl border border-sand-200 shadow-sm grid grid-cols-3 gap-1.5">
-            <button onclick="switchTab('route')" id="tab-btn-route" class="flex items-center justify-center gap-1.5 px-2 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-jungle-700 text-white shadow-sm">
-                <i data-lucide="map" class="w-4 h-4 shrink-0"></i>
-                <span class="hidden sm:inline">Karte & Zeitstrahl</span>
-                <span class="sm:hidden">Karte</span>
+        <div class="bg-white p-1.5 rounded-2xl border border-sand-200 shadow-sm flex flex-wrap gap-1.5">
+            <button onclick="switchTab('route')" id="tab-btn-route" class="flex-1 min-w-[170px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-jungle-700 text-white shadow-sm">
+                <i data-lucide="map" class="w-4 h-4"></i>
+                <span>Karte & Zeitstrahl</span>
             </button>
-            <button onclick="switchTab('costs')" id="tab-btn-costs" class="flex items-center justify-center gap-1.5 px-2 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-sand-100">
-                <i data-lucide="receipt-euro" class="w-4 h-4 shrink-0"></i>
-                <span class="hidden sm:inline">Kostenübersicht (10.726,30 €)</span>
-                <span class="sm:hidden">Kosten</span>
+            <button onclick="switchTab('costs')" id="tab-btn-costs" class="flex-1 min-w-[170px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-sand-100">
+                <i data-lucide="receipt-euro" class="w-4 h-4"></i>
+                <span>Kostenübersicht (10.726,30 €)</span>
             </button>
-            <button onclick="switchTab('deadlines')" id="tab-btn-deadlines" class="flex items-center justify-center gap-1.5 px-2 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-sand-100">
-                <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
-                <span class="hidden sm:inline">Stornofristen & To-Dos</span>
-                <span class="sm:hidden">Fristen</span>
+            <button onclick="switchTab('deadlines')" id="tab-btn-deadlines" class="flex-1 min-w-[170px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-sand-100">
+                <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                <span>Stornofristen & To-Dos</span>
                 <span class="px-1.5 py-0.5 text-[10px] font-bold bg-rose-500 text-white rounded-full">!</span>
             </button>
         </div>
@@ -294,16 +250,12 @@
                 <div class="px-4 sm:px-5 py-3.5 border-b border-sand-200 bg-sand-50/80 flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                         <i data-lucide="calendar-range" class="w-4 h-4 text-jungle-700"></i>
-                        <h2 class="font-bold text-slate-900 text-sm sm:text-base">
-                            <span class="hidden sm:inline">Synchronisierter Kalender-Zeitstrahl (18. Dez. 2026 – 08. Jan. 2027)</span>
-                            <span class="sm:hidden">Kalender-Zeitstrahl</span>
-                        </h2>
+                        <h2 class="font-bold text-slate-900 text-sm sm:text-base">Synchronisierter Kalender-Zeitstrahl (18. Dez. 2026 – 08. Jan. 2027)</h2>
                     </div>
                     <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600">
-                        <span class="sm:hidden text-[11px] text-slate-400 italic">← scrollen →</span>
-                        <span class="hidden sm:flex items-center gap-1"><span class="w-3 h-2 rounded-sm bg-jungle-600 inline-block"></span> Unterkunft / Tour</span>
-                        <span class="hidden sm:flex items-center gap-1"><span class="w-3 h-2 rounded-sm bg-amber-500 inline-block"></span> Mietwagen (19.12.–02.01.)</span>
-                        <span class="hidden sm:flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-ocean-600 inline-block"></span> Flug</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-2 rounded-sm bg-jungle-600 inline-block"></span> Unterkunft / Tour</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-2 rounded-sm bg-amber-500 inline-block"></span> Mietwagen (19.12.–02.01.)</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-ocean-600 inline-block"></span> Flug</span>
                     </div>
                 </div>
 
@@ -328,38 +280,34 @@
                             <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
                             Gesamte Route
                         </button>
-                        <button id="gas-toggle-btn" onclick="toggleGasStations()" class="text-xs font-semibold text-red-700 hover:text-red-800 bg-red-50 hover:bg-red-100 border border-red-200 px-3 py-1.5 rounded-xl transition-colors flex items-center gap-1.5">
-                            <span>⛽</span>
-                            <span id="gas-toggle-label">Tankstellen aus</span>
-                        </button>
                     </div>
 
-                    <div class="relative w-full h-[320px] sm:h-[490px] lg:h-[560px] z-10">
+                    <div class="relative w-full h-[420px] sm:h-[490px] lg:h-[560px] z-10">
                         <div id="panama-map" class="w-full h-full"></div>
 
                         <!-- Schwebende Fokus-Karte unten links auf der Karte -->
-                        <div id="map-overlay-card" class="absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-md bg-white/95 backdrop-blur-md p-2.5 sm:p-4 rounded-xl sm:rounded-2xl shadow-xl border border-sand-200 z-[500]">
+                        <div id="map-overlay-card" class="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-md bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-sand-200 z-[500]">
                             <div class="flex items-start justify-between gap-2">
-                                <div class="min-w-0">
+                                <div>
                                     <div class="flex items-center gap-1.5 mb-1">
                                         <span id="overlay-badge" class="px-2 py-0.5 text-[11px] font-bold bg-jungle-700 text-white rounded-md">Station 1</span>
                                         <span id="overlay-transport-badge" class="px-2 py-0.5 text-[11px] font-medium bg-amber-100 text-amber-800 rounded-md">Ankunft</span>
                                     </div>
-                                    <h3 id="overlay-title" class="font-bold text-slate-900 text-xs sm:text-base leading-snug truncate">-</h3>
+                                    <h3 id="overlay-title" class="font-bold text-slate-900 text-sm sm:text-base leading-snug">-</h3>
                                     <p id="overlay-dates" class="text-xs font-medium text-jungle-700 mt-0.5">-</p>
                                 </div>
-                                <button onclick="editActiveStop()" class="p-1.5 text-slate-400 hover:text-jungle-700 hover:bg-sand-100 rounded-lg transition-colors shrink-0" title="Bearbeiten">
+                                <button onclick="editActiveStop()" class="p-1.5 text-slate-400 hover:text-jungle-700 hover:bg-sand-100 rounded-lg transition-colors" title="Bearbeiten">
                                     <i data-lucide="pencil" class="w-4 h-4"></i>
                                 </button>
                             </div>
-                            <p id="overlay-notes" class="hidden sm:block text-xs text-slate-600 mt-2 line-clamp-2">-</p>
-                            <div class="mt-2 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <p id="overlay-notes" class="text-xs text-slate-600 mt-2 line-clamp-2">-</p>
+                            <div class="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
                                 <div class="flex items-center gap-2">
                                     <span id="overlay-cost" class="font-bold text-slate-800">-</span>
                                     <span id="overlay-status" class="font-semibold">-</span>
                                 </div>
                                 <a id="overlay-maps-link" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-ocean-50 hover:bg-ocean-100 text-ocean-700 font-semibold border border-sky-200 transition-colors">
-                                    <span>Maps ↗</span>
+                                    <span>In Google Maps öffnen ↗</span>
                                 </a>
                             </div>
                         </div>
@@ -371,7 +319,6 @@
                             <span class="flex items-center gap-1.5"><span class="w-5 border-t-[3px] border-solid border-jungle-700 inline-block"></span> Mietwagen (19.12.–02.01.)</span>
                             <span class="flex items-center gap-1.5"><span class="w-5 border-t-[3px] border-dashed border-ocean-600 inline-block"></span> Flug / Transfer / Boot</span>
                             <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-600 inline-block"></span> Aktiv gewählt</span>
-                            <span class="flex items-center gap-1.5"><span class="text-sm">⛽</span> Tankstelle (anklicken → Maps)</span>
                         </div>
                         <span class="text-[11px] text-slate-400">Pins anklicken</span>
                     </div>
@@ -389,7 +336,7 @@
                         </span>
                     </div>
 
-                    <div id="timeline-container" class="p-3 sm:p-5 space-y-4 sm:space-y-5">
+                    <div id="timeline-container" class="p-4 sm:p-5 space-y-5">
                         <!-- Wird dynamisch per JS befüllt -->
                     </div>
                 </div>
@@ -457,8 +404,8 @@
             <div class="bg-white rounded-2xl border border-sand-200 shadow-sm overflow-hidden">
                 <div class="px-5 py-4 border-b border-sand-200 bg-sand-50/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <h3 class="font-bold text-slate-900 text-base">Detaillierte Kostenaufstellung (EUR / USD)</h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Filterbar nach Kostenart oder Zahlungsstatus · USD-Umrechnung mit Kurs 1 € = $1,09</p>
+                        <h3 class="font-bold text-slate-900 text-base">Detaillierte Kostenaufstellung (EUR)</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Filterbar nach Kostenart oder Zahlungsstatus</p>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
@@ -484,13 +431,13 @@
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="border-b border-slate-200 bg-slate-50/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                                <th class="py-3 px-3 sm:px-4 w-8 sm:w-12">#</th>
-                                <th class="py-3 px-3 sm:px-4">Kostenart</th>
-                                <th class="py-3 px-3 sm:px-4">Notiz</th>
-                                <th class="py-3 px-3 sm:px-4 text-right">Betrag</th>
-                                <th class="hidden sm:table-cell py-3 px-4 text-right">Bezahlt</th>
-                                <th class="hidden sm:table-cell py-3 px-4 text-right">Offen</th>
-                                <th class="py-3 px-3 sm:px-4 text-center">Status</th>
+                                <th class="py-3 px-4 w-12">#</th>
+                                <th class="py-3 px-4">Kostenart</th>
+                                <th class="py-3 px-4">Notiz</th>
+                                <th class="py-3 px-4 text-right">Betrag</th>
+                                <th class="py-3 px-4 text-right">Bezahlt</th>
+                                <th class="py-3 px-4 text-right">Offen</th>
+                                <th class="py-3 px-4 text-center">Status</th>
                             </tr>
                         </thead>
                         <tbody id="cost-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm">
@@ -527,14 +474,14 @@
             <p>Panama Reise-Dashboard Familie Köhler (18.12.2026 – 08.01.2027)</p>
             <div class="flex items-center gap-4">
                 <a href="./kosten.html" class="font-semibold text-jungle-700 hover:underline">Zum Kosten-Manager →</a>
-                <span>Kartendaten © OpenStreetMap contributors</span>
+                <span>Kartendaten © OpenStreetMap & CARTO</span>
             </div>
         </div>
     </footer>
 
     <!-- MODAL: Station hinzufügen / bearbeiten -->
     <div id="stop-modal" class="fixed inset-0 z-[1000] hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl shadow-2xl border border-sand-200 w-full max-w-lg overflow-hidden my-auto max-h-[90vh] flex flex-col">
+        <div class="bg-white rounded-2xl shadow-2xl border border-sand-200 w-full max-w-lg overflow-hidden my-auto">
             <div class="px-6 py-4 border-b border-sand-200 flex items-center justify-between bg-sand-50">
                 <h3 id="modal-title" class="text-lg font-bold text-slate-900">Station bearbeiten</h3>
                 <button onclick="closeStopModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-200/50">
@@ -542,7 +489,7 @@
                 </button>
             </div>
 
-            <form id="stop-form" onsubmit="saveStop(event)" class="p-6 space-y-4 overflow-y-auto flex-1">
+            <form id="stop-form" onsubmit="saveStop(event)" class="p-6 space-y-4">
                 <input type="hidden" id="stop-id">
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -842,65 +789,10 @@
             { nr: '16', category: 'Sprit', note: 'Sprit (Platzhalter / variabel)', amount: 0.00, paid: 0.00, open: 0.00 }
         ];
 
-        // Tankstellen entlang der Mietwagen-Route
-        const GAS_STATIONS = [
-            {
-                id: 'gas-1', name: 'Delta La Chorrera', brand: 'Delta',
-                location: 'La Chorrera, Panama Oeste',
-                lat: 8.879, lng: -79.782,
-                note: 'Erste Tankstelle ~35 km nach Panama City auf der Interamericana – ideal vor El Valle',
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Delta+Gasolinera+La+Chorrera+Panama'
-            },
-            {
-                id: 'gas-2', name: 'Puma San Carlos', brand: 'Puma',
-                location: 'San Carlos, Panama Oeste',
-                lat: 8.483, lng: -80.038,
-                note: 'Wichtiger Halt vor der Abbiegung nach El Valle de Antón (~15 km entfernt)',
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Puma+Gasolinera+San+Carlos+Panama'
-            },
-            {
-                id: 'gas-3', name: 'Texaco Santiago', brand: 'Texaco',
-                location: 'Santiago de Veraguas',
-                lat: 8.099, lng: -80.985,
-                note: '⚠️ Volltanken! Letzte Tankstelle vor Santa Catalina – danach ca. 50 km Küstenstraße ohne Tankstelle',
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Texaco+Gasolinera+Santiago+Veraguas+Panama'
-            },
-            {
-                id: 'gas-4', name: 'Delta Soná', brand: 'Delta',
-                location: 'Soná, Veraguas',
-                lat: 7.983, lng: -81.333,
-                note: 'Alternative auf der Route Santiago → Soná → Santa Catalina',
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Gasolinera+Sona+Veraguas+Panama'
-            },
-            {
-                id: 'gas-5', name: 'Texaco Aguadulce', brand: 'Texaco',
-                location: 'Aguadulce, Coclé',
-                lat: 8.238, lng: -80.552,
-                note: 'Halbzeit-Halt auf der langen Strecke Santiago → David (~100 km bis David)',
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Texaco+Gasolinera+Aguadulce+Cocle+Panama'
-            },
-            {
-                id: 'gas-6', name: 'Puma David', brand: 'Puma',
-                location: 'David, Chiriquí',
-                lat: 8.428, lng: -82.432,
-                note: 'Erste Tankstelle beim Einfahren nach David – vor Fahrt zur Playa La Barqueta (25 km)',
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Puma+Gasolinera+David+Chiriqui+Panama'
-            },
-            {
-                id: 'gas-7', name: 'Delta David Centro', brand: 'Delta',
-                location: 'David Centro, Chiriquí',
-                lat: 8.433, lng: -82.429,
-                note: 'Tanken vor Mietwagen-Abgabe (02.01.) oder vor Rückfahrt Richtung Osten',
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Delta+Gasolinera+David+Centro+Chiriqui+Panama'
-            }
-        ];
-
         // Globaler Zustand
         let stops = [];
         let activeStopId = 'stop-1';
         let costStatusFilter = 'ALL';
-        let gasStationsVisible = true;
-        let gasStationsLayer = null;
         let map = null;
         let markersLayer = null;
         let routeLayers = [];
@@ -955,12 +847,10 @@
                 const btn = document.getElementById(`tab-btn-${t}`);
                 const content = document.getElementById(`tab-content-${t}`);
                 if (t === tabName) {
-                    btn.classList.remove('text-slate-600', 'hover:bg-sand-100');
-                    btn.classList.add('bg-jungle-700', 'text-white', 'shadow-sm');
+                    btn.className = 'flex-1 min-w-[170px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-jungle-700 text-white shadow-sm';
                     content.classList.remove('hidden');
                 } else {
-                    btn.classList.remove('bg-jungle-700', 'text-white', 'shadow-sm');
-                    btn.classList.add('text-slate-600', 'hover:bg-sand-100');
+                    btn.className = 'flex-1 min-w-[170px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-sand-100';
                     content.classList.add('hidden');
                 }
             });
@@ -984,65 +874,13 @@
                 scrollWheelZoom: true
             }).setView([8.65, -80.75], 7);
 
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-                subdomains: 'abc',
-                maxZoom: 19
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; OpenStreetMap &copy; CARTO',
+                subdomains: 'abcd',
+                maxZoom: 18
             }).addTo(map);
 
             markersLayer = L.layerGroup().addTo(map);
-            gasStationsLayer = L.layerGroup().addTo(map);
-        }
-
-        function renderGasStations() {
-            if (!gasStationsLayer) return;
-            gasStationsLayer.clearLayers();
-            if (!gasStationsVisible) return;
-
-            GAS_STATIONS.forEach(gs => {
-                const icon = L.divIcon({
-                    className: 'custom-div-icon',
-                    html: `<div class="gas-pin">⛽</div>`,
-                    iconSize: [26, 26],
-                    iconAnchor: [13, 13],
-                    popupAnchor: [0, -15]
-                });
-
-                const popupHtml = `
-                    <div class="min-w-[220px]">
-                        <div class="flex items-center gap-1.5 mb-1">
-                            <span class="px-2 py-0.5 text-[10px] font-bold bg-red-100 text-red-800 rounded">⛽ Tankstelle</span>
-                            <span class="px-2 py-0.5 text-[10px] font-semibold bg-slate-100 text-slate-700 rounded">${escapeHtml(gs.brand)}</span>
-                        </div>
-                        <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(gs.name)}</h4>
-                        <p class="text-xs font-medium text-slate-600">${escapeHtml(gs.location)}</p>
-                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">${escapeHtml(gs.note)}</p>
-                        <a href="${escapeHtml(gs.mapsUrl)}" target="_blank" rel="noopener noreferrer"
-                           class="mt-2.5 w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition-colors"
-                           style="color:#ffffff !important; text-decoration:none;">
-                            In Google Maps öffnen ↗
-                        </a>
-                    </div>
-                `;
-
-                L.marker([gs.lat, gs.lng], { icon })
-                    .bindPopup(popupHtml)
-                    .addTo(gasStationsLayer);
-            });
-        }
-
-        function toggleGasStations() {
-            gasStationsVisible = !gasStationsVisible;
-            renderGasStations();
-            const btn = document.getElementById('gas-toggle-btn');
-            const lbl = document.getElementById('gas-toggle-label');
-            if (gasStationsVisible) {
-                btn.className = btn.className.replace('bg-slate-100 border-slate-200 text-slate-500', 'bg-red-50 border-red-200 text-red-700');
-                lbl.textContent = 'Tankstellen aus';
-            } else {
-                btn.className = btn.className.replace('bg-red-50 border-red-200 text-red-700', 'bg-slate-100 border-slate-200 text-slate-500');
-                lbl.textContent = 'Tankstellen ein';
-            }
         }
 
         function renderMap() {
@@ -1097,7 +935,7 @@
                 });
 
                 const nights = calculateNights(stop.startDate, stop.endDate);
-                const costFormatted = formatEurUsd(stop.costAmount);
+                const costFormatted = formatCurrency(stop.costAmount, stop.currency);
                 const mapsUrl = getGoogleMapsUrl(stop);
 
                 const popupHtml = `
@@ -1130,7 +968,6 @@
             });
 
             updateMapOverlayCard();
-            renderGasStations();
         }
 
         function fitMapToRoute() {
@@ -1172,7 +1009,7 @@
             document.getElementById('overlay-title').textContent = `${stop.name} (${stop.location})`;
             document.getElementById('overlay-dates').textContent = `${formatDateWithWeekday(stop.startDate)} – ${formatDateWithWeekday(stop.endDate)} (${nights} ${nights === 1 ? 'Nacht' : 'Nächte'})`;
             document.getElementById('overlay-notes').textContent = stop.activities;
-            document.getElementById('overlay-cost').innerHTML = `Kosten: ${formatEurUsd(stop.costAmount)}`;
+            document.getElementById('overlay-cost').textContent = `Kosten: ${formatCurrency(stop.costAmount, stop.currency)}`;
             document.getElementById('overlay-status').innerHTML = getStatusBadgeHtml(stop.paymentStatus);
             document.getElementById('overlay-maps-link').href = getGoogleMapsUrl(stop);
         }
@@ -1306,7 +1143,7 @@
             stops.forEach((stop, index) => {
                 const isActive = stop.id === activeStopId;
                 const nights = calculateNights(stop.startDate, stop.endDate);
-                const costFormatted = formatEurUsd(stop.costAmount);
+                const costFormatted = formatCurrency(stop.costAmount, stop.currency);
                 const mapsUrl = getGoogleMapsUrl(stop);
 
                 // Einschub für Mietwagen-Start vor Station 2 & Inlandsflug vor Station 6
@@ -1484,17 +1321,17 @@
 
                 return `
                     <tr class="hover:bg-sand-50/80 transition-colors">
-                        <td class="py-3 px-3 sm:px-4 font-bold text-slate-400">${escapeHtml(item.nr)}</td>
-                        <td class="py-3 px-3 sm:px-4 whitespace-nowrap">
+                        <td class="py-3 px-4 font-bold text-slate-400">${escapeHtml(item.nr)}</td>
+                        <td class="py-3 px-4 whitespace-nowrap">
                             <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold ${categoryBadges[item.category] || 'bg-slate-100 text-slate-700'}">
                                 ${escapeHtml(item.category)}
                             </span>
                         </td>
-                        <td class="py-3 px-3 sm:px-4 font-semibold text-slate-900">${escapeHtml(item.note)}</td>
-                        <td class="py-3 px-3 sm:px-4 text-right font-bold text-slate-900 whitespace-nowrap">${formatEurUsd(item.amount)}</td>
-                        <td class="hidden sm:table-cell py-3 px-4 text-right font-semibold text-emerald-700 whitespace-nowrap">${item.paid > 0 ? formatEurUsd(item.paid) : '–'}</td>
-                        <td class="hidden sm:table-cell py-3 px-4 text-right font-bold ${item.open > 0 ? 'text-rose-600' : 'text-slate-400'} whitespace-nowrap">${item.open > 0 ? formatEurUsd(item.open) : '0,00 €'}</td>
-                        <td class="py-3 px-3 sm:px-4 text-center whitespace-nowrap">${statusBadge}</td>
+                        <td class="py-3 px-4 font-semibold text-slate-900">${escapeHtml(item.note)}</td>
+                        <td class="py-3 px-4 text-right font-bold text-slate-900 whitespace-nowrap">${formatCurrency(item.amount, 'EUR')}</td>
+                        <td class="py-3 px-4 text-right font-semibold text-emerald-700 whitespace-nowrap">${item.paid > 0 ? formatCurrency(item.paid, 'EUR') : '–'}</td>
+                        <td class="py-3 px-4 text-right font-bold ${item.open > 0 ? 'text-rose-600' : 'text-slate-400'} whitespace-nowrap">${item.open > 0 ? formatCurrency(item.open, 'EUR') : '0,00 €'}</td>
+                        <td class="py-3 px-4 text-center whitespace-nowrap">${statusBadge}</td>
                     </tr>
                 `;
             }).join('');
@@ -1502,11 +1339,11 @@
             const isFiltered = categoryFilter !== 'ALL' || costStatusFilter !== 'ALL';
             tfoot.innerHTML = `
                 <tr>
-                    <td class="py-3.5 px-3 sm:px-4" colspan="3">${isFiltered ? 'ZWISCHENSUMME (Gefiltert)' : 'TOTAL'}</td>
-                    <td class="py-3.5 px-3 sm:px-4 text-right whitespace-nowrap">${formatEurUsd(sumAmount)}</td>
-                    <td class="hidden sm:table-cell py-3.5 px-4 text-right text-emerald-300 whitespace-nowrap">${formatEurUsd(sumPaid)}</td>
-                    <td class="hidden sm:table-cell py-3.5 px-4 text-right text-amber-300 whitespace-nowrap">${formatEurUsd(sumOpen)}</td>
-                    <td class="py-3.5 px-3 sm:px-4 text-center text-xs font-medium text-jungle-100">${filteredItems.length} Pos.</td>
+                    <td class="py-3.5 px-4" colspan="3">${isFiltered ? 'ZWISCHENSUMME (Gefiltert)' : 'TOTAL'}</td>
+                    <td class="py-3.5 px-4 text-right whitespace-nowrap">${formatCurrency(sumAmount, 'EUR')}</td>
+                    <td class="py-3.5 px-4 text-right text-emerald-300 whitespace-nowrap">${formatCurrency(sumPaid, 'EUR')}</td>
+                    <td class="py-3.5 px-4 text-right text-amber-300 whitespace-nowrap">${formatCurrency(sumOpen, 'EUR')}</td>
+                    <td class="py-3.5 px-4 text-center text-xs font-medium text-jungle-100">${filteredItems.length} Pos.</td>
                 </tr>
             `;
         }
@@ -1516,13 +1353,13 @@
             const paidEur = COST_ITEMS.reduce((acc, i) => acc + i.paid, 0);
             const openEur = COST_ITEMS.reduce((acc, i) => acc + i.open, 0);
 
-            document.getElementById('kpi-eur-total').innerHTML = formatEurUsd(totalEur);
-            document.getElementById('kpi-eur-sub').innerHTML = `${formatEurUsd(paidEur)} bezahlt`;
-            document.getElementById('kpi-open-total').innerHTML = formatEurUsd(openEur);
+            document.getElementById('kpi-eur-total').textContent = formatCurrency(totalEur, 'EUR');
+            document.getElementById('kpi-eur-sub').textContent = `${formatCurrency(paidEur, 'EUR')} bezahlt`;
+            document.getElementById('kpi-open-total').textContent = formatCurrency(openEur, 'EUR');
 
-            document.getElementById('cost-summary-total').innerHTML = formatEurUsd(totalEur);
-            document.getElementById('cost-summary-paid').innerHTML = formatEurUsd(paidEur);
-            document.getElementById('cost-summary-open').innerHTML = formatEurUsd(openEur);
+            document.getElementById('cost-summary-total').textContent = formatCurrency(totalEur, 'EUR');
+            document.getElementById('cost-summary-paid').textContent = formatCurrency(paidEur, 'EUR');
+            document.getElementById('cost-summary-open').textContent = formatCurrency(openEur, 'EUR');
 
             const paidPct = totalEur > 0 ? ((paidEur / totalEur) * 100).toFixed(1).replace('.', ',') : '0';
             const openPct = totalEur > 0 ? ((openEur / totalEur) * 100).toFixed(1).replace('.', ',') : '0';
@@ -1778,22 +1615,11 @@
             return `https://www.google.com/maps/search/?api=1&query=${query}`;
         }
 
-        const EUR_TO_USD = 1.09;
-
         function formatCurrency(amount, currency) {
             if (currency === 'USD') {
                 return '$' + Number(amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             }
             return Number(amount).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
-        }
-
-        function toUsd(eurAmount) {
-            return '$' + (eurAmount * EUR_TO_USD).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
-        }
-
-        function formatEurUsd(eurAmount) {
-            if (!eurAmount || eurAmount === 0) return '0,00 €';
-            return formatCurrency(eurAmount, 'EUR') + `<span class="text-slate-400 font-normal"> / ${toUsd(eurAmount)}</span>`;
         }
 
         function getStatusBadgeHtml(status) {
