@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panama Reise-Dashboard Familie Köhler | 18.12.2026 – 08.01.2027</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Leaflet.js CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        jungle: {
+                            50: '#f0f9f5',
+                            100: '#daf1e6',
+                            200: '#b7e3cf',
+                            600: '#0d7a57',
+                            700: '#0a6146',
+                            800: '#084e38',
+                            900: '#063f2e',
+                        },
+                        ocean: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        },
+                        sand: {
+                            50: '#fdfbf7',
+                            100: '#f8f2e4',
+                            200: '#efe2c6',
+                            300: '#e3cca0',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdfbf7;
+            color: #1e293b;
+        }
+
+        /* Leaflet Popup & Marker Styling */
+        .leaflet-popup-content-wrapper {
+            border-radius: 14px;
+            box-shadow: 0 12px 28px -5px rgba(6, 63, 46, 0.18), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            padding: 4px;
+            border: 1px solid #e2e8f0;
+        }
+        .leaflet-popup-content {
+            margin: 10px 14px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .custom-pin {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background-color: #0a6146;
+            color: #fdfbf7;
+            font-weight: 700;
+            font-size: 13px;
+            border: 3px solid #ffffff;
+            box-shadow: 0 4px 12px rgba(6, 63, 46, 0.35);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .custom-pin.active {
+            background-color: #d97706;
+            transform: scale(1.28);
+            z-index: 1000 !important;
+            box-shadow: 0 0 0 6px rgba(217, 119, 6, 0.25), 0 8px 18px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Timeline Verbindungslinie */
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 38px;
+            bottom: -22px;
+            left: 19px;
+            width: 2px;
+            background: linear-gradient(to bottom, #cbd5e1, #e2e8f0);
+            z-index: 0;
+        }
+        .timeline-item:last-child .timeline-line::before {
+            display: none;
+        }
+
+        /* Custom Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 7px;
+            width: 7px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Header mit Navigations-Umschalter -->
+    <header class="bg-jungle-900 text-white sticky top-0 z-40 shadow-md border-b border-jungle-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <!-- Titel & Untertitel -->
+            <div class="flex items-center gap-3">
+                <div class="bg-amber-500/20 border border-amber-400/30 text-amber-300 p-2.5 rounded-xl shrink-0">
+                    <i data-lucide="palmtree" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Panama Reise-Dashboard Familie Köhler</h1>
+                    </div>
+                    <p class="text-xs text-jungle-100/85 mt-0.5">
+                        18.12.2026 – 08.01.2027 · 21 Nächte · Familie Köhler
+                    </p>
+                </div>
+            </div>
+
+            <!-- Navigations-Umschalter & Aktionen -->
+            <div class="flex flex-wrap items-center gap-2.5">
+                <!-- Umschalter zwischen Hauptseite und Kosten-Manager -->
+                <nav class="inline-flex items-center bg-jungle-800/90 p-1 rounded-xl border border-jungle-700" aria-label="Dashboard-Navigation">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-jungle-900 shadow-xs">
+                        <i data-lucide="map" class="w-3.5 h-3.5 text-jungle-700"></i>
+                        <span>Reiseplan & Karte</span>
+                    </span>
+                    <a href="./kosten.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-amber-300 hover:text-jungle-950 hover:bg-amber-400 transition-all">
+                        <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
+                        <span>Kosten-Manager öffnen →</span>
+                    </a>
+                </nav>
+
+                <!-- Station hinzufügen & Reset -->
+                <div class="flex items-center gap-1.5">
+                    <button onclick="openStopModal()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-jungle-700 hover:bg-jungle-600 border border-jungle-600 rounded-xl shadow-xs transition-colors">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Station</span>
+                    </button>
+                    <button onclick="openResetModal()" class="inline-flex items-center gap-1.5 px-2.5 py-2 text-xs font-medium text-jungle-100 bg-jungle-800 hover:bg-jungle-700 border border-jungle-700 rounded-xl transition-colors" title="Auf Originaldaten zurücksetzen">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hauptbereich -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- KPI-Leiste -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <!-- KPI 1: Zeitraum & Flüge -->
+            <div class="bg-white p-4 rounded-2xl border border-sand-200 shadow-sm flex items-start gap-3">
+                <div class="p-2.5 bg-jungle-50 text-jungle-700 rounded-xl shrink-0">
+                    <i data-lucide="plane" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                    <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Reisedauer & Flüge</p>
+                    <p class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">21 Nächte (22 Tage)</p>
+                    <p class="text-xs text-slate-500 mt-0.5 truncate">An 18.12. 20:37 · Ab 08.01. 10:00</p>
+                </div>
+            </div>
+
+            <!-- KPI 2: Gesamtkosten EUR -->
+            <div class="bg-white p-4 rounded-2xl border border-sand-200 shadow-sm flex items-start gap-3">
+                <div class="p-2.5 bg-emerald-50 text-emerald-700 rounded-xl shrink-0">
+                    <i data-lucide="euro" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                    <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Gesamtkosten (EUR)</p>
+                    <p id="kpi-eur-total" class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">10.726,30 €</p>
+                    <p id="kpi-eur-sub" class="text-xs text-emerald-600 font-medium mt-0.5 truncate">7.911,87 € bezahlt</p>
+                </div>
+            </div>
+
+            <!-- KPI 3: Noch offen -->
+            <div class="bg-white p-4 rounded-2xl border border-sand-200 shadow-sm flex items-start gap-3">
+                <div class="p-2.5 bg-amber-50 text-amber-700 rounded-xl shrink-0">
+                    <i data-lucide="wallet" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                    <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Noch offen (EUR)</p>
+                    <p id="kpi-open-total" class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">2.814,43 €</p>
+                    <a href="./kosten.html" class="text-xs text-amber-700 hover:text-amber-800 font-semibold mt-0.5 inline-flex items-center gap-1 underline decoration-amber-300">
+                        Im Kosten-Manager verwalten →
+                    </a>
+                </div>
+            </div>
+
+            <!-- KPI 4: Wichtige Fristen -->
+            <div class="bg-white p-4 rounded-2xl border border-rose-200 bg-rose-50/30 shadow-sm flex items-start gap-3">
+                <div class="p-2.5 bg-rose-100 text-rose-700 rounded-xl shrink-0">
+                    <i data-lucide="bell-ring" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                    <p class="text-[11px] font-semibold text-rose-600 uppercase tracking-wider">Wichtige Fristen</p>
+                    <p class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">13.12. & 29.12.2026</p>
+                    <p class="text-xs text-rose-700 font-medium mt-0.5 truncate">Storno-Limits & Überweisung</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interne Navigations-Tabs -->
+        <div class="bg-white p-1.5 rounded-2xl border border-sand-200 shadow-sm flex flex-wrap gap-1.5">
+            <button onclick="switchTab('route')" id="tab-btn-route" class="flex-1 min-w-[170px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-jungle-700 text-white shadow-sm">
+                <i data-lucide="map" class="w-4 h-4"></i>
+                <span>Karte & Zeitstrahl</span>
+            </button>
+            <button onclick="switchTab('costs')" id="tab-btn-costs" class="flex-1 min-w-[170px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-sand-100">
+                <i data-lucide="receipt-euro" class="w-4 h-4"></i>
+                <span>Kostenübersicht (10.726,30 €)</span>
+            </button>
+            <button onclick="switchTab('deadlines')" id="tab-btn-deadlines" class="flex-1 min-w-[170px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-sand-100">
+                <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                <span>Stornofristen & To-Dos</span>
+                <span class="px-1.5 py-0.5 text-[10px] font-bold bg-rose-500 text-white rounded-full">!</span>
+            </button>
+        </div>
+
+        <!-- TAB 1: KARTE & ZEITSTRAHL -->
+        <div id="tab-content-route" class="space-y-6">
+
+            <!-- Visuelle Kalender-Gantt-Ansicht (18.12.2026 – 08.01.2027) -->
+            <section class="bg-white rounded-2xl border border-sand-200 shadow-sm overflow-hidden">
+                <div class="px-4 sm:px-5 py-3.5 border-b border-sand-200 bg-sand-50/80 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="calendar-range" class="w-4 h-4 text-jungle-700"></i>
+                        <h2 class="font-bold text-slate-900 text-sm sm:text-base">Synchronisierter Kalender-Zeitstrahl (18. Dez. 2026 – 08. Jan. 2027)</h2>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600">
+                        <span class="flex items-center gap-1"><span class="w-3 h-2 rounded-sm bg-jungle-600 inline-block"></span> Unterkunft / Tour</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-2 rounded-sm bg-amber-500 inline-block"></span> Mietwagen (19.12.–02.01.)</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-ocean-600 inline-block"></span> Flug</span>
+                    </div>
+                </div>
+
+                <div class="p-4 overflow-x-auto custom-scrollbar">
+                    <div id="gantt-container" class="min-w-[940px]">
+                        <!-- Wird per JS gerendert -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Haupt-Grid: Links Karte, Rechts Chronologische Stationsliste -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- Linke Spalte: Interaktive Panama-Karte (7 Spalten) -->
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-sand-200 shadow-sm overflow-hidden flex flex-col lg:sticky lg:top-20">
+                    <div class="px-4 py-3 border-b border-sand-200 bg-sand-50/80 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="compass" class="w-4 h-4 text-jungle-700"></i>
+                            <h2 class="font-bold text-slate-900 text-sm sm:text-base">Interaktive Karte von Panama</h2>
+                        </div>
+                        <button onclick="fitMapToRoute()" class="text-xs font-semibold text-jungle-700 hover:text-jungle-800 bg-jungle-50 hover:bg-jungle-100 border border-jungle-200 px-3 py-1.5 rounded-xl transition-colors flex items-center gap-1.5">
+                            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                            Gesamte Route
+                        </button>
+                    </div>
+
+                    <div class="relative w-full h-[420px] sm:h-[490px] lg:h-[560px] z-10">
+                        <div id="panama-map" class="w-full h-full"></div>
+
+                        <!-- Schwebende Fokus-Karte unten links auf der Karte -->
+                        <div id="map-overlay-card" class="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-md bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-sand-200 z-[500]">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="flex items-center gap-1.5 mb-1">
+                                        <span id="overlay-badge" class="px-2 py-0.5 text-[11px] font-bold bg-jungle-700 text-white rounded-md">Station 1</span>
+                                        <span id="overlay-transport-badge" class="px-2 py-0.5 text-[11px] font-medium bg-amber-100 text-amber-800 rounded-md">Ankunft</span>
+                                    </div>
+                                    <h3 id="overlay-title" class="font-bold text-slate-900 text-sm sm:text-base leading-snug">-</h3>
+                                    <p id="overlay-dates" class="text-xs font-medium text-jungle-700 mt-0.5">-</p>
+                                </div>
+                                <button onclick="editActiveStop()" class="p-1.5 text-slate-400 hover:text-jungle-700 hover:bg-sand-100 rounded-lg transition-colors" title="Bearbeiten">
+                                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <p id="overlay-notes" class="text-xs text-slate-600 mt-2 line-clamp-2">-</p>
+                            <div class="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <div class="flex items-center gap-2">
+                                    <span id="overlay-cost" class="font-bold text-slate-800">-</span>
+                                    <span id="overlay-status" class="font-semibold">-</span>
+                                </div>
+                                <a id="overlay-maps-link" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-ocean-50 hover:bg-ocean-100 text-ocean-700 font-semibold border border-sky-200 transition-colors">
+                                    <span>In Google Maps öffnen ↗</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Karten-Legende -->
+                    <div class="px-4 py-2.5 bg-sand-50 border-t border-sand-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                        <div class="flex flex-wrap items-center gap-4">
+                            <span class="flex items-center gap-1.5"><span class="w-5 border-t-[3px] border-solid border-jungle-700 inline-block"></span> Mietwagen (19.12.–02.01.)</span>
+                            <span class="flex items-center gap-1.5"><span class="w-5 border-t-[3px] border-dashed border-ocean-600 inline-block"></span> Flug / Transfer / Boot</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-600 inline-block"></span> Aktiv gewählt</span>
+                        </div>
+                        <span class="text-[11px] text-slate-400">Pins anklicken</span>
+                    </div>
+                </div>
+
+                <!-- Rechte Spalte: Chronologische Stationsliste (5 Spalten) -->
+                <div class="lg:col-span-5 bg-white rounded-2xl border border-sand-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="px-4 py-3 border-b border-sand-200 bg-sand-50/80 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="list-ordered" class="w-4 h-4 text-jungle-700"></i>
+                            <h2 class="font-bold text-slate-900 text-sm sm:text-base">Reiseverlauf & Etappen</h2>
+                        </div>
+                        <span id="timeline-count-badge" class="text-xs font-semibold text-jungle-700 bg-jungle-50 px-2.5 py-1 rounded-lg border border-jungle-200">
+                            8 Stationen
+                        </span>
+                    </div>
+
+                    <div id="timeline-container" class="p-4 sm:p-5 space-y-5">
+                        <!-- Wird dynamisch per JS befüllt -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TAB 2: KOSTENÜBERSICHT (10.726,30 €) -->
+        <div id="tab-content-costs" class="hidden space-y-6">
+            <!-- Banner zum interaktiven Kosten-Manager -->
+            <div class="bg-jungle-900 text-white rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+                <div class="flex items-start gap-3">
+                    <div class="p-2.5 bg-amber-400/20 text-amber-300 rounded-xl shrink-0">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base">Neue Ausgaben vor Ort erfassen oder USD umrechnen?</h3>
+                        <p class="text-xs text-jungle-100/85 mt-0.5">
+                            Im separaten Kosten-Manager kannst du unterwegs neue Ausgaben (Sprit, Essen, Touren) hinzufügen, USD direkt in EUR umrechnen und CSV-Exporte erstellen.
+                        </p>
+                    </div>
+                </div>
+                <a href="./kosten.html" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-jungle-950 font-bold text-xs sm:text-sm shrink-0 transition-colors shadow-sm">
+                    <span>Kosten-Manager öffnen →</span>
+                </a>
+            </div>
+
+            <!-- Summen-Karten oben -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white rounded-2xl border border-sand-200 shadow-sm p-5 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Gesamtkosten (TOTAL)</p>
+                        <p id="cost-summary-total" class="text-2xl font-extrabold text-slate-900 mt-1">10.726,30 €</p>
+                        <p class="text-xs text-slate-500 mt-1">Alle 17 Ausgangspositionen in EUR</p>
+                    </div>
+                    <div class="p-3 bg-jungle-50 text-jungle-700 rounded-2xl">
+                        <i data-lucide="calculator" class="w-6 h-6"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-emerald-200 bg-emerald-50/20 shadow-sm p-5 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Bereits bezahlt</p>
+                        <p id="cost-summary-paid" class="text-2xl font-extrabold text-emerald-700 mt-1">7.911,87 €</p>
+                        <p id="cost-summary-paid-pct" class="text-xs text-emerald-600 font-medium mt-1">73,8 % beglichen</p>
+                    </div>
+                    <div class="p-3 bg-emerald-100 text-emerald-700 rounded-2xl">
+                        <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-amber-200 bg-amber-50/20 shadow-sm p-5 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-amber-700">Noch offen</p>
+                        <p id="cost-summary-open" class="text-2xl font-extrabold text-amber-700 mt-1">2.814,43 €</p>
+                        <p id="cost-summary-open-pct" class="text-xs text-amber-600 font-medium mt-1">26,2 % ausstehend</p>
+                    </div>
+                    <div class="p-3 bg-amber-100 text-amber-700 rounded-2xl">
+                        <i data-lucide="clock" class="w-6 h-6"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filterleiste & Detaillierte Kostentabelle -->
+            <div class="bg-white rounded-2xl border border-sand-200 shadow-sm overflow-hidden">
+                <div class="px-5 py-4 border-b border-sand-200 bg-sand-50/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-base">Detaillierte Kostenaufstellung (EUR)</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Filterbar nach Kostenart oder Zahlungsstatus</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="cost-filter-category" onchange="renderCostTable()" class="text-xs font-semibold rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-jungle-600">
+                            <option value="ALL">Alle Kostenarten</option>
+                            <option value="Flug">Flug</option>
+                            <option value="Visum">Visum</option>
+                            <option value="Hotel">Hotel</option>
+                            <option value="Tour">Tour</option>
+                            <option value="Mietwagen">Mietwagen</option>
+                            <option value="Sprit">Sprit</option>
+                        </select>
+
+                        <div class="inline-flex rounded-xl border border-slate-300 bg-white p-0.5 text-xs font-semibold">
+                            <button type="button" onclick="setCostStatusFilter('ALL')" id="cost-status-btn-ALL" class="px-2.5 py-1.5 rounded-lg bg-jungle-700 text-white transition-colors">Alle</button>
+                            <button type="button" onclick="setCostStatusFilter('PAID')" id="cost-status-btn-PAID" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors">Bezahlt</button>
+                            <button type="button" onclick="setCostStatusFilter('OPEN')" id="cost-status-btn-OPEN" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors">Offen</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-200 bg-slate-50/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                <th class="py-3 px-4 w-12">#</th>
+                                <th class="py-3 px-4">Kostenart</th>
+                                <th class="py-3 px-4">Notiz</th>
+                                <th class="py-3 px-4 text-right">Betrag</th>
+                                <th class="py-3 px-4 text-right">Bezahlt</th>
+                                <th class="py-3 px-4 text-right">Offen</th>
+                                <th class="py-3 px-4 text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cost-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                            <!-- Wird per JS befüllt -->
+                        </tbody>
+                        <tfoot id="cost-table-foot" class="bg-jungle-900 text-white font-bold text-xs sm:text-sm">
+                            <!-- Summenzeile TOTAL -->
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: STORNOFRISTEN & TO-DOS -->
+        <div id="tab-content-deadlines" class="hidden space-y-6">
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3">
+                <i data-lucide="info" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                <div class="text-xs sm:text-sm text-amber-900">
+                    <p class="font-bold">Übersicht aller Fristen & Zahlungs-To-Dos (Stand 12. Dezember 2026):</p>
+                    <p class="mt-0.5">Morgen (<strong>13.12.2026</strong>) laufen die kostenlosen Stornierungsfristen für das <strong>Riande Aeropuerto Hotel</strong> sowie für die <strong>Cabañas Los Colibrís Ecolodge</strong> ab! Außerdem steht am <strong>29.12.2026</strong> die Überweisung von <strong>294,28 €</strong> für das zweite Riu Plaza-Paket an.</p>
+                </div>
+            </div>
+
+            <div id="deadlines-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Wird per JS befüllt -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-sand-200 mt-12 py-5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p>Panama Reise-Dashboard Familie Köhler (18.12.2026 – 08.01.2027)</p>
+            <div class="flex items-center gap-4">
+                <a href="./kosten.html" class="font-semibold text-jungle-700 hover:underline">Zum Kosten-Manager →</a>
+                <span>Kartendaten © OpenStreetMap & CARTO</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL: Station hinzufügen / bearbeiten -->
+    <div id="stop-modal" class="fixed inset-0 z-[1000] hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl border border-sand-200 w-full max-w-lg overflow-hidden my-auto">
+            <div class="px-6 py-4 border-b border-sand-200 flex items-center justify-between bg-sand-50">
+                <h3 id="modal-title" class="text-lg font-bold text-slate-900">Station bearbeiten</h3>
+                <button onclick="closeStopModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-200/50">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="stop-form" onsubmit="saveStop(event)" class="p-6 space-y-4">
+                <input type="hidden" id="stop-id">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="sm:col-span-2">
+                        <label for="stop-name" class="block text-xs font-semibold text-slate-700 mb-1">Unterkunft / Titel *</label>
+                        <input type="text" id="stop-name" required class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-jungle-600">
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label for="stop-location" class="block text-xs font-semibold text-slate-700 mb-1">Ort / Region *</label>
+                        <input type="text" id="stop-location" required placeholder="z.B. Santa Catalina" class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-jungle-600">
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label for="stop-maps-url" class="block text-xs font-semibold text-slate-700 mb-1">Google Maps Link (optional, sonst automatisch)</label>
+                        <input type="url" id="stop-maps-url" placeholder="https://www.google.com/maps/search/?api=1&query=..." class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-jungle-600">
+                    </div>
+
+                    <div>
+                        <label for="stop-start" class="block text-xs font-semibold text-slate-700 mb-1">Anreise *</label>
+                        <input type="date" id="stop-start" required class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-jungle-600">
+                    </div>
+
+                    <div>
+                        <label for="stop-end" class="block text-xs font-semibold text-slate-700 mb-1">Abreise *</label>
+                        <input type="date" id="stop-end" required class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-jungle-600">
+                    </div>
+
+                    <div>
+                        <label for="stop-lat" class="block text-xs font-semibold text-slate-700 mb-1">Latitude *</label>
+                        <input type="number" step="any" id="stop-lat" required class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-jungle-600">
+                    </div>
+
+                    <div>
+                        <label for="stop-lng" class="block text-xs font-semibold text-slate-700 mb-1">Longitude *</label>
+                        <input type="number" step="any" id="stop-lng" required class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-jungle-600">
+                    </div>
+
+                    <div>
+                        <label for="stop-cost-amount" class="block text-xs font-semibold text-slate-700 mb-1">Betrag</label>
+                        <input type="number" step="any" id="stop-cost-amount" placeholder="0.00" class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-jungle-600">
+                    </div>
+
+                    <div>
+                        <label for="stop-currency" class="block text-xs font-semibold text-slate-700 mb-1">Währung & Status</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <select id="stop-currency" class="text-sm rounded-xl border border-slate-300 px-2.5 py-2 bg-white">
+                                <option value="EUR">EUR (€)</option>
+                                <option value="USD">USD ($)</option>
+                            </select>
+                            <select id="stop-payment-status" class="text-sm rounded-xl border border-slate-300 px-2.5 py-2 bg-white">
+                                <option value="paid">Bezahlt</option>
+                                <option value="partial">Anzahlung</option>
+                                <option value="open">Offen / KK</option>
+                                <option value="cash">Bar vor Ort</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label for="stop-payment-note" class="block text-xs font-semibold text-slate-700 mb-1">Zahlungs-Info</label>
+                        <input type="text" id="stop-payment-note" placeholder="z.B. Bezahlt per KK MM / Überweisung bis 29.12." class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-jungle-600">
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label for="stop-cancellation" class="block text-xs font-semibold text-slate-700 mb-1">Stornierungsbedingungen</label>
+                        <input type="text" id="stop-cancellation" placeholder="z.B. Kostenlos stornierbar bis 31.12.2026" class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-jungle-600">
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label for="stop-activities" class="block text-xs font-semibold text-slate-700 mb-1">Notizen & Details</label>
+                        <textarea id="stop-activities" rows="2" class="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-jungle-600"></textarea>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeStopModal()" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-xl">Abbrechen</button>
+                    <button type="submit" class="px-5 py-2 text-sm font-semibold text-white bg-jungle-700 hover:bg-jungle-800 rounded-xl shadow-sm">Speichern</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Bestätigung -->
+    <div id="confirm-modal" class="fixed inset-0 z-[1000] hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-xl border border-sand-200 w-full max-w-sm p-6 text-center space-y-4">
+            <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 mx-auto flex items-center justify-center">
+                <i data-lucide="rotate-ccw" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h3 id="confirm-title" class="text-lg font-bold text-slate-900">Originaldaten wiederherstellen?</h3>
+                <p id="confirm-message" class="text-sm text-slate-500 mt-1">Alle gespeicherten Reisedaten der Familie Köhler (18.12.2026 – 08.01.2027) werden auf den Ausgangszustand zurückgesetzt.</p>
+            </div>
+            <div class="flex items-center justify-center gap-3 pt-2">
+                <button onclick="closeConfirmModal()" class="flex-1 px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl">Abbrechen</button>
+                <button id="confirm-action-btn" class="flex-1 px-4 py-2 text-sm font-semibold text-white bg-jungle-700 hover:bg-jungle-800 rounded-xl">Zurücksetzen</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * REISEDATEN FAMILIE KÖHLER (18.12.2026 – 08.01.2027)
+         * ============================================================================
+         */
+        const STORAGE_KEY = 'panama_itinerary_koehler_2026_v1';
+
+        const DEFAULT_STOPS = [
+            {
+                id: 'stop-1',
+                name: 'Riande Aeropuerto Hotel & Casino',
+                location: 'Panama City (PTY Tocumen)',
+                googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Riande+Aeropuerto+Hotel+Panama',
+                startDate: '2026-12-18',
+                endDate: '2026-12-19',
+                lat: 9.066,
+                lng: -79.388,
+                transportMode: 'flight',
+                transportLabel: 'Ankunft Flug 20:37 Uhr',
+                costAmount: 107.00,
+                paidAmount: 107.00,
+                currency: 'EUR',
+                paymentStatus: 'paid',
+                paymentNote: '107,00 € bezahlt',
+                cancellation: 'Kostenlos stornierbar bis 13.12.2026',
+                deadlineStatus: 'urgent',
+                activities: 'Ankunft am Aeropuerto Internacional de Tocumen (PTY) am Fr. 18.12.2026 um 20:37 Uhr. Kurzer Transfer zum Flughafenhotel (1 Nacht).'
+            },
+            {
+                id: 'stop-2',
+                name: 'Summit Rainforest & Golf Resort',
+                location: 'Panama City / Soberanía Nationalpark',
+                googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Summit+Rainforest+%26+Golf+Resort+Panama',
+                startDate: '2026-12-19',
+                endDate: '2026-12-21',
+                lat: 9.064,
+                lng: -79.648,
+                transportMode: 'car',
+                transportLabel: 'Mietwagen (Tag 1–2)',
+                costAmount: 357.58,
+                paidAmount: 357.58,
+                currency: 'EUR',
+                paymentStatus: 'paid',
+                paymentNote: '357,58 € All Inclusive bezahlt',
+                cancellation: 'Kostenlos stornierbar vor 14:59 Uhr am 18. Dez. 2026',
+                deadlineStatus: 'warning',
+                activities: 'Übernahme Mietwagen am Sa. 19.12. Aufenthalt im Regenwald-Resort nahe Panamakanal & Soberanía Nationalpark (2 Nächte, All Inclusive).'
+            },
+            {
+                id: 'stop-3',
+                name: 'Cabañas Los Colibrís Ecolodge',
+                location: 'El Valle de Antón, Panama',
+                googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Cabanas+Los+Colibris+El+Valle+de+Anton+Panama',
+                startDate: '2026-12-21',
+                endDate: '2026-12-23',
+                lat: 8.604,
+                lng: -80.132,
+                transportMode: 'car',
+                transportLabel: 'Mietwagen (Tag 3–4)',
+                costAmount: 266.00,
+                paidAmount: 143.85,
+                currency: 'EUR',
+                paymentStatus: 'partial',
+                paymentNote: '266,00 € gesamt (143,85 € bezahlt / 122,15 € offen)',
+                cancellation: 'Kostenlos stornierbar bis 23:59 Uhr am 13. Dez. 2026',
+                deadlineStatus: 'urgent',
+                activities: 'Fahrt in den Vulkankrater von El Valle de Antón (2 Nächte). Wanderungen, Wasserfälle und Natur-Ecolodge.'
+            },
+            {
+                id: 'stop-4',
+                name: 'Catalinas Hideaway + Coiba Tour',
+                location: 'Santa Catalina, Veraguas, Panama',
+                googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Catalinas+Hideaway+Santa+Catalina+Panama',
+                startDate: '2026-12-23',
+                endDate: '2026-12-27',
+                lat: 7.632,
+                lng: -81.253,
+                transportMode: 'car',
+                transportLabel: 'Mietwagen (Tag 5–8)',
+                costAmount: 1575.00,
+                paidAmount: 1575.00,
+                currency: 'EUR',
+                paymentStatus: 'paid',
+                paymentNote: '1.575,00 € / 1.723 USD bezahlt + 36,00 € (40 USD) Coiba Park Fee offen',
+                cancellation: 'Kostenlos stornierbar bis 21.11.2026 (Frist abgelaufen)',
+                deadlineStatus: 'expired',
+                activities: 'Weihnachten am Pazifik (4 Nächte)! Ausflüge zum Schnorcheln & Tauchen im Nationalpark Isla Coiba sowie Strände in Santa Catalina.'
+            },
+            {
+                id: 'stop-5',
+                name: 'Las Olas Beach Resort',
+                location: 'David / Playa La Barqueta, Chiriquí',
+                googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Las+Olas+Beach+Resort+La+Barqueta+David+Panama',
+                startDate: '2026-12-27',
+                endDate: '2027-01-02',
+                lat: 8.301,
+                lng: -82.583,
+                transportMode: 'car',
+                transportLabel: 'Mietwagen (Tag 9–14)',
+                costAmount: 1108.00,
+                paidAmount: 0,
+                currency: 'EUR',
+                paymentStatus: 'cash',
+                paymentNote: '1.108,00 € / 1.290 USD (215 USD/Tag) bar bei Paul vor Ort',
+                cancellation: 'Vor-Ort-Vereinbarung (Las Olas Appartment)',
+                deadlineStatus: 'info',
+                activities: 'Silvester & Jahreswechsel direkt am Pazifikstrand Playa La Barqueta bei David (6 Nächte). Mietwagen-Abgabe am Sa. 02.01.'
+            },
+            {
+                id: 'stop-6',
+                name: 'Hotel Riu Plaza Panamá (Teil 1)',
+                location: 'Panama City, Panama',
+                googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hotel+Riu+Plaza+Panama',
+                startDate: '2027-01-02',
+                endDate: '2027-01-04',
+                lat: 8.983,
+                lng: -79.521,
+                transportMode: 'flight',
+                transportLabel: 'Inlandsflug DAV → PTY (morgens)',
+                costAmount: 303.54,
+                paidAmount: 303.54,
+                currency: 'EUR',
+                paymentStatus: 'paid',
+                paymentNote: '303,54 € bezahlt am 08.06. per KK MM',
+                cancellation: 'Kostenlos stornierbar bis 23:59 Uhr am 31. Dezember 2026',
+                deadlineStatus: 'warning',
+                activities: 'Sa. 02.01. morgens Inlandsflug von David nach Panama City. Check-in im Riu Plaza Panamá (2 Nächte), Altstadt Casco Viejo & Skyline.'
+            },
+            {
+                id: 'stop-7',
+                name: 'San Blas Inseln (Guna Yala) Tour',
+                location: 'San Blas Inseln, Panama',
+                googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=San+Blas+Islands+Guna+Yala+Panama',
+                startDate: '2027-01-04',
+                endDate: '2027-01-06',
+                lat: 9.575,
+                lng: -78.985,
+                transportMode: 'boat',
+                transportLabel: '4x4 Transfer & Boot',
+                costAmount: 1594.00,
+                paidAmount: 400.00,
+                currency: 'EUR',
+                paymentStatus: 'partial',
+                paymentNote: '400,00 € Anzahlung Lynda bezahlt + 1.148,00 € Rest + 46,00 € Fee offen (gesamt 1.800 USD)',
+                cancellation: 'Tourbuchung über Lynda (Restzahlung + Entrance Fee offen)',
+                deadlineStatus: 'warning',
+                activities: '2 Nächte Paradies auf den San Blas Inseln (Guna Yala): Inselhopping, Kristallwasser, Korallenriffe & Guna-Kultur.'
+            },
+            {
+                id: 'stop-8',
+                name: 'Hotel Riu Plaza Panamá (Teil 2)',
+                location: 'Panama City, Panama',
+                googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hotel+Riu+Plaza+Panama',
+                startDate: '2027-01-06',
+                endDate: '2027-01-08',
+                lat: 8.983,
+                lng: -79.521,
+                transportMode: 'flight',
+                transportLabel: 'Rückkehr & Abflug Fr. 08.01. 10:00 Uhr',
+                costAmount: 294.28,
+                paidAmount: 0,
+                currency: 'EUR',
+                paymentStatus: 'open',
+                paymentNote: 'Offen: 294,28 € bis zum 29. Dezember 2026 überweisen!',
+                cancellation: 'Kostenlos stornierbar bis 23:59 Uhr am 31. Dezember 2026',
+                deadlineStatus: 'urgent',
+                activities: 'Letzte 2 Nächte in Panama City vor der Heimreise. Abflug am Fr. 08.01.2027 um 10:00 Uhr ab Aeropuerto Internacional de Tocumen (PTY).'
+            }
+        ];
+
+        // Google Maps Links für Sonder-Etappen (Ankunft, Inlandsflug, Abreise)
+        const SPECIAL_MAPS_LINKS = {
+            arrival: 'https://www.google.com/maps/search/?api=1&query=Aeropuerto+Internacional+de+Tocumen+Panama',
+            domesticFlight: 'https://www.google.com/maps/search/?api=1&query=Enrique+Malek+International+Airport+David+Panama',
+            departure: 'https://www.google.com/maps/search/?api=1&query=Aeropuerto+Internacional+de+Tocumen+Panama'
+        };
+
+        // Exakte Kostenaufstellung (TOTAL: 10.726,30 € | Bezahlt: 7.911,87 € | Offen: 2.814,43 €)
+        const COST_ITEMS = [
+            { nr: '1', category: 'Flug', note: 'FRA - PAN', amount: 3965.90, paid: 3965.90, open: 0.00 },
+            { nr: '2', category: 'Visum', note: 'Esta USA', amount: 172.00, paid: 172.00, open: 0.00 },
+            { nr: '3', category: 'Hotel', note: 'Riande Aeropuerto Hotel & Casino', amount: 107.00, paid: 107.00, open: 0.00 },
+            { nr: '4', category: 'Hotel', note: 'Summit Rainforest Hotel', amount: 357.58, paid: 357.58, open: 0.00 },
+            { nr: '5', category: 'Hotel', note: 'Cabanas Los Colibris Hotel Ecolodge', amount: 266.00, paid: 143.85, open: 122.15 },
+            { nr: '6', category: 'Hotel', note: 'Catalinas Hideaway + Coiba Tour (1.723 USD)', amount: 1575.00, paid: 1575.00, open: 0.00 },
+            { nr: '—', category: 'Tour', note: 'Isla Coiba Park Fee (40 USD)', amount: 36.00, paid: 0.00, open: 36.00 },
+            { nr: '7', category: 'Hotel', note: 'Las Olas Appartment (1.290 USD / 215 USD/Tag)', amount: 1108.00, paid: 0.00, open: 1108.00 },
+            { nr: '8', category: 'Flug', note: 'David - Panama (Inlandsflug 02.01.)', amount: 321.00, paid: 321.00, open: 0.00 },
+            { nr: '9', category: 'Flug', note: 'Gepäck Inlandsflug', amount: 60.00, paid: 0.00, open: 60.00 },
+            { nr: '10', category: 'Hotel', note: 'Panama City Riu Plaza (02.01.–04.01.)', amount: 303.54, paid: 303.54, open: 0.00 },
+            { nr: '11', category: 'Tour', note: 'San Blas Anzahlung Lynda', amount: 400.00, paid: 400.00, open: 0.00 },
+            { nr: '12', category: 'Tour', note: 'San Blas Tour Rest (gesamt 1.800 USD)', amount: 1148.00, paid: 0.00, open: 1148.00 },
+            { nr: '13', category: 'Tour', note: 'San Blas Entrance Fee', amount: 46.00, paid: 0.00, open: 46.00 },
+            { nr: '14', category: 'Hotel', note: 'Panama City Riu Plaza (06.01.–08.01.)', amount: 294.28, paid: 0.00, open: 294.28 },
+            { nr: '15', category: 'Mietwagen', note: 'Mietwagen (Sa. 19.12. – Sa. 02.01.)', amount: 566.00, paid: 566.00, open: 0.00 },
+            { nr: '16', category: 'Sprit', note: 'Sprit (Platzhalter / variabel)', amount: 0.00, paid: 0.00, open: 0.00 }
+        ];
+
+        // Globaler Zustand
+        let stops = [];
+        let activeStopId = 'stop-1';
+        let costStatusFilter = 'ALL';
+        let map = null;
+        let markersLayer = null;
+        let routeLayers = [];
+        let markerInstances = {};
+
+        /**
+         * ============================================================================
+         * INITIALISIERUNG
+         * ============================================================================
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            loadStops();
+            initMap();
+            renderAll();
+            lucide.createIcons();
+        });
+
+        function loadStops() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    stops = Array.isArray(parsed) && parsed.length > 0 ? parsed : JSON.parse(JSON.stringify(DEFAULT_STOPS));
+                } else {
+                    stops = JSON.parse(JSON.stringify(DEFAULT_STOPS));
+                }
+            } catch (e) {
+                stops = JSON.parse(JSON.stringify(DEFAULT_STOPS));
+            }
+            stops.sort((a, b) => new Date(a.startDate) - new Date(b.startDate));
+            if (!stops.find(s => s.id === activeStopId) && stops.length > 0) {
+                activeStopId = stops[0].id;
+            }
+        }
+
+        function saveStops() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(stops));
+            } catch (e) {
+                showToast('Lokales Speichern fehlgeschlagen.', 'error');
+            }
+        }
+
+        /**
+         * ============================================================================
+         * TAB-NAVIGATION
+         * ============================================================================
+         */
+        function switchTab(tabName) {
+            const tabs = ['route', 'costs', 'deadlines'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-btn-${t}`);
+                const content = document.getElementById(`tab-content-${t}`);
+                if (t === tabName) {
+                    btn.className = 'flex-1 min-w-[170px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-jungle-700 text-white shadow-sm';
+                    content.classList.remove('hidden');
+                } else {
+                    btn.className = 'flex-1 min-w-[170px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-sand-100';
+                    content.classList.add('hidden');
+                }
+            });
+
+            if (tabName === 'route' && map) {
+                setTimeout(() => {
+                    map.invalidateSize();
+                }, 100);
+            }
+            lucide.createIcons();
+        }
+
+        /**
+         * ============================================================================
+         * INTERAKTIVE KARTE (LEAFLET.JS)
+         * ============================================================================
+         */
+        function initMap() {
+            map = L.map('panama-map', {
+                zoomControl: true,
+                scrollWheelZoom: true
+            }).setView([8.65, -80.75], 7);
+
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; OpenStreetMap &copy; CARTO',
+                subdomains: 'abcd',
+                maxZoom: 18
+            }).addTo(map);
+
+            markersLayer = L.layerGroup().addTo(map);
+        }
+
+        function renderMap() {
+            if (!map) return;
+
+            markersLayer.clearLayers();
+            markerInstances = {};
+            routeLayers.forEach(layer => map.removeLayer(layer));
+            routeLayers = [];
+
+            if (stops.length === 0) return;
+
+            // Segmente zwischen aufeinanderfolgenden Stopps zeichnen
+            for (let i = 0; i < stops.length - 1; i++) {
+                const current = stops[i];
+                const next = stops[i + 1];
+                const p1 = [parseFloat(current.lat), parseFloat(current.lng)];
+                const p2 = [parseFloat(next.lat), parseFloat(next.lng)];
+
+                // Mietwagen-Etappe (durchgezogene smaragdgrüne Linie) vs. Flug/Boot (gestrichelte ozeanblaue Linie)
+                const isCarSegment = next.transportMode === 'car';
+                const line = L.polyline([p1, p2], {
+                    color: isCarSegment ? '#0a6146' : '#0284c7',
+                    weight: isCarSegment ? 4 : 3,
+                    opacity: 0.88,
+                    dashArray: isCarSegment ? null : '8, 8',
+                    lineJoin: 'round'
+                }).addTo(map);
+
+                routeLayers.push(line);
+            }
+
+            // Marker setzen
+            stops.forEach((stop, index) => {
+                let lat = parseFloat(stop.lat);
+                let lng = parseFloat(stop.lng);
+
+                // Minimaler Versatz falls exakt gleiche Koordinaten wie ein vorheriger Stopp
+                const duplicateBefore = stops.slice(0, index).filter(s => Math.abs(s.lat - lat) < 0.001 && Math.abs(s.lng - lng) < 0.001).length;
+                if (duplicateBefore > 0) {
+                    lng += 0.018 * duplicateBefore;
+                    lat -= 0.012 * duplicateBefore;
+                }
+
+                const isActive = stop.id === activeStopId;
+                const customIcon = L.divIcon({
+                    className: 'custom-div-icon',
+                    html: `<div class="custom-pin ${isActive ? 'active' : ''}">${index + 1}</div>`,
+                    iconSize: [34, 34],
+                    iconAnchor: [17, 17],
+                    popupAnchor: [0, -18]
+                });
+
+                const nights = calculateNights(stop.startDate, stop.endDate);
+                const costFormatted = formatCurrency(stop.costAmount, stop.currency);
+                const mapsUrl = getGoogleMapsUrl(stop);
+
+                const popupHtml = `
+                    <div class="min-w-[235px]">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="px-2 py-0.5 text-[10px] font-bold bg-jungle-100 text-jungle-800 rounded">Station ${index + 1}</span>
+                            <span class="text-[11px] font-medium text-slate-500">${nights} ${nights === 1 ? 'Nacht' : 'Nächte'}</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(stop.name)}</h4>
+                        <p class="text-xs font-medium text-jungle-700">${escapeHtml(stop.location)}</p>
+                        <p class="text-xs text-slate-600 mt-1">${formatDateShort(stop.startDate)} – ${formatDateShort(stop.endDate)}</p>
+                        <div class="mt-2 pt-1.5 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="font-bold text-slate-800">${costFormatted}</span>
+                            ${getStatusBadgeHtml(stop.paymentStatus)}
+                        </div>
+                        <a href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer" class="mt-2.5 w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-ocean-600 hover:bg-ocean-700 text-white text-xs font-semibold transition-colors shadow-xs" style="color: #ffffff !important; text-decoration: none;">
+                            <span>In Google Maps öffnen ↗</span>
+                        </a>
+                    </div>
+                `;
+
+                const marker = L.marker([lat, lng], { icon: customIcon })
+                    .bindPopup(popupHtml)
+                    .on('click', () => {
+                        selectStop(stop.id, false);
+                    });
+
+                marker.addTo(markersLayer);
+                markerInstances[stop.id] = marker;
+            });
+
+            updateMapOverlayCard();
+        }
+
+        function fitMapToRoute() {
+            if (!map || stops.length === 0) return;
+            const bounds = L.latLngBounds(stops.map(s => [parseFloat(s.lat), parseFloat(s.lng)]));
+            map.fitBounds(bounds, { padding: [45, 45], maxZoom: 10 });
+        }
+
+        function selectStop(stopId, flyToMap = true) {
+            activeStopId = stopId;
+            renderTimeline();
+            renderGantt();
+            renderMap();
+
+            if (flyToMap && map) {
+                const stop = stops.find(s => s.id === stopId);
+                if (stop) {
+                    map.flyTo([parseFloat(stop.lat), parseFloat(stop.lng)], 9, { duration: 0.7 });
+                    const marker = markerInstances[stopId];
+                    if (marker) marker.openPopup();
+                }
+            }
+
+            const cardEl = document.getElementById(`timeline-card-${stopId}`);
+            if (cardEl && !flyToMap) {
+                cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+            lucide.createIcons();
+        }
+
+        function updateMapOverlayCard() {
+            const index = stops.findIndex(s => s.id === activeStopId);
+            const stop = index !== -1 ? stops[index] : stops[0];
+            if (!stop) return;
+
+            const nights = calculateNights(stop.startDate, stop.endDate);
+            document.getElementById('overlay-badge').textContent = `Station ${index + 1} von ${stops.length}`;
+            document.getElementById('overlay-transport-badge').textContent = stop.transportLabel || stop.location;
+            document.getElementById('overlay-title').textContent = `${stop.name} (${stop.location})`;
+            document.getElementById('overlay-dates').textContent = `${formatDateWithWeekday(stop.startDate)} – ${formatDateWithWeekday(stop.endDate)} (${nights} ${nights === 1 ? 'Nacht' : 'Nächte'})`;
+            document.getElementById('overlay-notes').textContent = stop.activities;
+            document.getElementById('overlay-cost').textContent = `Kosten: ${formatCurrency(stop.costAmount, stop.currency)}`;
+            document.getElementById('overlay-status').innerHTML = getStatusBadgeHtml(stop.paymentStatus);
+            document.getElementById('overlay-maps-link').href = getGoogleMapsUrl(stop);
+        }
+
+        /**
+         * ============================================================================
+         * KALENDER-GANTT-ZEITSTRAHL (18.12.2026 – 08.01.2027)
+         * ============================================================================
+         */
+        function renderGantt() {
+            const container = document.getElementById('gantt-container');
+            const tripStart = new Date('2026-12-18T00:00:00');
+            const totalDays = 22; // 18.12. bis 08.01. inklusive
+
+            let daysArray = [];
+            for (let i = 0; i < totalDays; i++) {
+                const d = new Date(tripStart);
+                d.setDate(tripStart.getDate() + i);
+                daysArray.push(d);
+            }
+
+            let headerHtml = `<div class="grid grid-cols-[210px_repeat(22,minmax(32px,1fr))] border-b border-slate-200 pb-2 mb-2 items-end">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 pr-2">Station / Transport</div>`;
+
+            daysArray.forEach((d, idx) => {
+                const wd = d.toLocaleDateString('de-DE', { weekday: 'short' }).slice(0, 2);
+                const dayNum = String(d.getDate()).padStart(2, '0');
+                const monthNum = String(d.getMonth() + 1).padStart(2, '0');
+                const isWeekend = d.getDay() === 0 || d.getDay() === 6;
+                const isSpecialFlight = idx === 0 || idx === 15 || idx === 21; // 18.12., 02.01., 08.01.
+
+                headerHtml += `
+                    <div class="text-center flex flex-col items-center ${isWeekend ? 'text-jungle-700 font-bold' : 'text-slate-500'}">
+                        <span class="text-[9px] uppercase">${wd}</span>
+                        <span class="text-[10px] leading-tight mt-0.5 ${isSpecialFlight ? 'bg-ocean-100 text-ocean-700 px-1 rounded font-bold' : ''}">${dayNum}.${monthNum}</span>
+                    </div>
+                `;
+            });
+            headerHtml += `</div>`;
+
+            // Zeile 1: Flüge & Mietwagen-Balken (19.12. bis 02.01., 566,00 € bezahlt)
+            let transportRowHtml = `
+                <div class="grid grid-cols-[210px_repeat(22,minmax(32px,1fr))] items-center py-1.5 bg-amber-50/70 rounded-xl mb-2 border border-amber-200/70">
+                    <div class="px-2.5 text-xs font-bold text-amber-900 flex items-center gap-1.5 truncate">
+                        <i data-lucide="car" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>
+                        <span>Mietwagen & Flüge</span>
+                    </div>
+                    <!-- Spalte 1 (18.12.): Ankunft 20:37 -->
+                    <div class="flex justify-center" title="Ankunft PTY 18.12. um 20:37 Uhr">
+                        <span class="px-1 py-0.5 text-[9px] font-bold bg-ocean-600 text-white rounded">AN</span>
+                    </div>
+                    <!-- Spalten 2 bis 15 (19.12. bis 01.01. / Abgabe 02.01.): Mietwagen 14 Tage -->
+                    <div style="grid-column: span 14;" class="px-0.5">
+                        <div class="h-6 bg-amber-500 text-white text-[10px] font-bold rounded-lg flex items-center justify-center shadow-xs px-2 truncate" title="Mietwagen 14 Tage (Sa. 19.12. – Sa. 02.01.) • 566,00 € bezahlt">
+                            🚗 Mietwagen 14 Tage (Sa. 19.12. – Sa. 02.01.) • 566,00 € bezahlt
+                        </div>
+                    </div>
+                    <!-- Spalte 16 (02.01.): Inlandsflug DAV -> PTY -->
+                    <div class="flex justify-center" title="Inlandsflug David → Panama City am Sa. 02.01. morgens (321 € bezahlt + 60 € Gepäck offen)">
+                        <span class="px-1 py-0.5 text-[9px] font-bold bg-ocean-600 text-white rounded">✈️</span>
+                    </div>
+                    <!-- Spalten 17-21 -->
+                    <div style="grid-column: span 5;"></div>
+                    <!-- Spalte 22 (08.01.): Abflug 10:00 -->
+                    <div class="flex justify-center" title="Abflug Panama City am Fr. 08.01. um 10:00 Uhr">
+                        <span class="px-1 py-0.5 text-[9px] font-bold bg-rose-600 text-white rounded">AB</span>
+                    </div>
+                </div>
+            `;
+
+            // Zeilen für jede Unterkunft / Tour
+            let stopsRowsHtml = '';
+            stops.forEach((stop, index) => {
+                const sDate = new Date(stop.startDate + 'T00:00:00');
+                const eDate = new Date(stop.endDate + 'T00:00:00');
+
+                const startOffset = Math.max(0, Math.round((sDate - tripStart) / (1000 * 60 * 60 * 24)));
+                const nights = Math.max(1, Math.round((eDate - sDate) / (1000 * 60 * 60 * 24)));
+                const spanCols = Math.min(totalDays - startOffset, nights + 1);
+                const isActive = stop.id === activeStopId;
+
+                stopsRowsHtml += `
+                    <div onclick="selectStop('${stop.id}', true)" class="cursor-pointer grid grid-cols-[210px_repeat(22,minmax(32px,1fr))] items-center py-1 rounded-lg transition-colors ${isActive ? 'bg-jungle-50' : 'hover:bg-slate-50'}">
+                        <div class="px-2.5 text-xs font-semibold truncate flex items-center gap-1.5 ${isActive ? 'text-jungle-800' : 'text-slate-700'}">
+                            <span class="w-4 h-4 rounded-full text-[10px] font-bold flex items-center justify-center shrink-0 ${isActive ? 'bg-amber-600 text-white' : 'bg-jungle-700 text-white'}">${index + 1}</span>
+                            <span class="truncate">${escapeHtml(stop.location)}</span>
+                        </div>
+                        ${startOffset > 0 ? `<div style="grid-column: span ${startOffset};"></div>` : ''}
+                        <div style="grid-column: span ${spanCols};" class="px-0.5">
+                            <div class="h-5 rounded-md text-[10px] font-semibold px-2 flex items-center justify-between truncate transition-all ${
+                                isActive
+                                    ? 'bg-amber-600 text-white shadow-sm'
+                                    : stop.id === 'stop-7'
+                                        ? 'bg-teal-600 text-white'
+                                        : 'bg-jungle-600 text-white'
+                            }">
+                                <span class="truncate">${escapeHtml(stop.name)}</span>
+                                <span class="ml-1 opacity-90 shrink-0">${nights}N</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = headerHtml + transportRowHtml + `<div class="space-y-1">${stopsRowsHtml}</div>`;
+        }
+
+        /**
+         * ============================================================================
+         * CHRONOLOGISCHE STATIONSLISTE RENDERN
+         * ============================================================================
+         */
+        function renderTimeline() {
+            const container = document.getElementById('timeline-container');
+            document.getElementById('timeline-count-badge').textContent = `${stops.length} Stationen`;
+            container.innerHTML = '';
+
+            // Ankunfts-Banner mit Google Maps Link zum Aeropuerto Internacional de Tocumen (PTY)
+            container.insertAdjacentHTML('beforeend', `
+                <div class="ml-12 px-3.5 py-2.5 rounded-xl bg-ocean-50 border border-sky-200 text-xs text-sky-950 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="plane-landing" class="w-4 h-4 text-ocean-600 shrink-0"></i>
+                        <span><strong>Ankunft PTY:</strong> Fr. 18.12.2026, 20:37 Uhr (Tocumen)</span>
+                    </div>
+                    <a href="${SPECIAL_MAPS_LINKS.arrival}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-ocean-100 text-ocean-700 font-semibold border border-sky-200 transition-colors shrink-0">
+                        <span>In Google Maps öffnen ↗</span>
+                    </a>
+                </div>
+            `);
+
+            stops.forEach((stop, index) => {
+                const isActive = stop.id === activeStopId;
+                const nights = calculateNights(stop.startDate, stop.endDate);
+                const costFormatted = formatCurrency(stop.costAmount, stop.currency);
+                const mapsUrl = getGoogleMapsUrl(stop);
+
+                // Einschub für Mietwagen-Start vor Station 2 & Inlandsflug vor Station 6
+                if (stop.id === 'stop-2') {
+                    container.insertAdjacentHTML('beforeend', `
+                        <div class="ml-12 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="car" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                                <span><strong>Mietwagen:</strong> Sa. 19.12. – Sa. 02.01. (14 Tage)</span>
+                            </div>
+                            <span class="font-bold text-emerald-700 shrink-0">566,00 € bezahlt</span>
+                        </div>
+                    `);
+                }
+
+                if (stop.id === 'stop-6') {
+                    container.insertAdjacentHTML('beforeend', `
+                        <div class="ml-12 px-3.5 py-2.5 rounded-xl bg-ocean-50 border border-sky-200 text-xs text-sky-950 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="plane-takeoff" class="w-4 h-4 text-ocean-600 shrink-0"></i>
+                                <span><strong>Inlandsflug DAV → PTY:</strong> Sa. 02.01. morgens (321,00 € bezahlt + 60,00 € Gepäck offen)</span>
+                            </div>
+                            <a href="${SPECIAL_MAPS_LINKS.domesticFlight}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-ocean-100 text-ocean-700 font-semibold border border-sky-200 transition-colors shrink-0">
+                                <span>In Google Maps öffnen ↗</span>
+                            </a>
+                        </div>
+                    `);
+                }
+
+                const card = document.createElement('div');
+                card.className = 'timeline-item relative pl-12 group';
+                card.id = `timeline-card-${stop.id}`;
+
+                card.innerHTML = `
+                    <div class="timeline-line">
+                        <button onclick="selectStop('${stop.id}', true)" class="absolute left-0 top-1 w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm border-2 transition-all z-10 ${
+                            isActive
+                                ? 'bg-amber-600 text-white border-amber-200 shadow-md scale-105'
+                                : 'bg-jungle-700 text-white border-jungle-100 group-hover:bg-jungle-800'
+                        }">
+                            ${index + 1}
+                        </button>
+                    </div>
+
+                    <div onclick="selectStop('${stop.id}', true)" class="cursor-pointer rounded-2xl border p-4 transition-all ${
+                        isActive
+                            ? 'bg-sand-100/70 border-amber-400 shadow-md ring-1 ring-amber-400/40'
+                            : 'bg-white border-slate-200 hover:border-jungle-300 hover:shadow-sm'
+                    }">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-jungle-100 text-jungle-800">
+                                        ${formatDateWithWeekday(stop.startDate)} – ${formatDateWithWeekday(stop.endDate)}
+                                    </span>
+                                    <span class="text-xs font-semibold text-slate-500">(${nights} ${nights === 1 ? 'Nacht' : 'Nächte'})</span>
+                                </div>
+                                <h3 class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(stop.name)}</h3>
+                                <p class="text-xs font-medium text-jungle-700 flex items-center gap-1 mt-0.5">
+                                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                                    ${escapeHtml(stop.location)}
+                                </p>
+                            </div>
+
+                            <button onclick="event.stopPropagation(); openStopModal('${stop.id}')" class="p-1.5 text-slate-400 hover:text-jungle-700 hover:bg-sand-100 rounded-lg transition-colors" title="Bearbeiten">
+                                <i data-lucide="pencil" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">${escapeHtml(stop.activities)}</p>
+
+                        <!-- Google Maps Link direkt in der Stationskarte -->
+                        <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+                            <a href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-ocean-50 hover:bg-ocean-100 text-ocean-700 text-xs font-semibold border border-sky-200 transition-colors">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                                <span>In Google Maps öffnen ↗</span>
+                            </a>
+                            <span class="text-[11px] text-slate-500 truncate max-w-[200px]" title="${escapeHtml(stop.cancellation)}">
+                                ${escapeHtml(stop.cancellation)}
+                            </span>
+                        </div>
+
+                        <!-- Kosten & Status Footer in der Karte -->
+                        <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-slate-900">${costFormatted}</span>
+                                ${getStatusBadgeHtml(stop.paymentStatus)}
+                            </div>
+                            <span class="text-[11px] text-slate-500 truncate max-w-[230px]" title="${escapeHtml(stop.paymentNote)}">
+                                ${escapeHtml(stop.paymentNote)}
+                            </span>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+
+            // Abreise-Hinweis am Ende mit Google Maps Link zum Aeropuerto Internacional de Tocumen (PTY)
+            container.insertAdjacentHTML('beforeend', `
+                <div class="ml-12 px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="plane-departure" class="w-4 h-4 text-rose-600 shrink-0"></i>
+                        <span><strong>Abflug PTY:</strong> Fr. 08.01.2027, 10:00 Uhr (Tocumen)</span>
+                    </div>
+                    <a href="${SPECIAL_MAPS_LINKS.departure}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-rose-100 text-rose-700 font-semibold border border-rose-200 transition-colors shrink-0">
+                        <span>In Google Maps öffnen ↗</span>
+                    </a>
+                </div>
+            `);
+        }
+
+        /**
+         * ============================================================================
+         * KOSTENÜBERSICHT & STORNOFRISTEN RENDERN
+         * ============================================================================
+         */
+        function setCostStatusFilter(status) {
+            costStatusFilter = status;
+            ['ALL', 'PAID', 'OPEN'].forEach(s => {
+                const btn = document.getElementById(`cost-status-btn-${s}`);
+                if (s === status) {
+                    btn.className = 'px-2.5 py-1.5 rounded-lg bg-jungle-700 text-white transition-colors';
+                } else {
+                    btn.className = 'px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors';
+                }
+            });
+            renderCostTable();
+        }
+
+        function renderCostTable() {
+            const categoryFilter = document.getElementById('cost-filter-category').value;
+            const tbody = document.getElementById('cost-table-body');
+            const tfoot = document.getElementById('cost-table-foot');
+
+            const filteredItems = COST_ITEMS.filter(item => {
+                const matchesCategory = categoryFilter === 'ALL' || item.category === categoryFilter;
+                let matchesStatus = true;
+                if (costStatusFilter === 'PAID') {
+                    matchesStatus = item.open === 0 && item.amount > 0;
+                } else if (costStatusFilter === 'OPEN') {
+                    matchesStatus = item.open > 0;
+                }
+                return matchesCategory && matchesStatus;
+            });
+
+            const categoryBadges = {
+                'Flug': 'bg-sky-100 text-sky-800',
+                'Visum': 'bg-indigo-100 text-indigo-800',
+                'Hotel': 'bg-jungle-100 text-jungle-800',
+                'Tour': 'bg-teal-100 text-teal-800',
+                'Mietwagen': 'bg-amber-100 text-amber-800',
+                'Sprit': 'bg-slate-100 text-slate-700'
+            };
+
+            let sumAmount = 0;
+            let sumPaid = 0;
+            let sumOpen = 0;
+
+            tbody.innerHTML = filteredItems.map(item => {
+                sumAmount += item.amount;
+                sumPaid += item.paid;
+                sumOpen += item.open;
+
+                let statusBadge = '';
+                if (item.amount === 0) {
+                    statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">Variabel</span>`;
+                } else if (item.open === 0) {
+                    statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Bezahlt</span>`;
+                } else if (item.paid > 0) {
+                    statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800">Teilbezahlt</span>`;
+                } else {
+                    statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">Offen</span>`;
+                }
+
+                return `
+                    <tr class="hover:bg-sand-50/80 transition-colors">
+                        <td class="py-3 px-4 font-bold text-slate-400">${escapeHtml(item.nr)}</td>
+                        <td class="py-3 px-4 whitespace-nowrap">
+                            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold ${categoryBadges[item.category] || 'bg-slate-100 text-slate-700'}">
+                                ${escapeHtml(item.category)}
+                            </span>
+                        </td>
+                        <td class="py-3 px-4 font-semibold text-slate-900">${escapeHtml(item.note)}</td>
+                        <td class="py-3 px-4 text-right font-bold text-slate-900 whitespace-nowrap">${formatCurrency(item.amount, 'EUR')}</td>
+                        <td class="py-3 px-4 text-right font-semibold text-emerald-700 whitespace-nowrap">${item.paid > 0 ? formatCurrency(item.paid, 'EUR') : '–'}</td>
+                        <td class="py-3 px-4 text-right font-bold ${item.open > 0 ? 'text-rose-600' : 'text-slate-400'} whitespace-nowrap">${item.open > 0 ? formatCurrency(item.open, 'EUR') : '0,00 €'}</td>
+                        <td class="py-3 px-4 text-center whitespace-nowrap">${statusBadge}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            const isFiltered = categoryFilter !== 'ALL' || costStatusFilter !== 'ALL';
+            tfoot.innerHTML = `
+                <tr>
+                    <td class="py-3.5 px-4" colspan="3">${isFiltered ? 'ZWISCHENSUMME (Gefiltert)' : 'TOTAL'}</td>
+                    <td class="py-3.5 px-4 text-right whitespace-nowrap">${formatCurrency(sumAmount, 'EUR')}</td>
+                    <td class="py-3.5 px-4 text-right text-emerald-300 whitespace-nowrap">${formatCurrency(sumPaid, 'EUR')}</td>
+                    <td class="py-3.5 px-4 text-right text-amber-300 whitespace-nowrap">${formatCurrency(sumOpen, 'EUR')}</td>
+                    <td class="py-3.5 px-4 text-center text-xs font-medium text-jungle-100">${filteredItems.length} Pos.</td>
+                </tr>
+            `;
+        }
+
+        function renderCostsAndDeadlines() {
+            const totalEur = COST_ITEMS.reduce((acc, i) => acc + i.amount, 0);
+            const paidEur = COST_ITEMS.reduce((acc, i) => acc + i.paid, 0);
+            const openEur = COST_ITEMS.reduce((acc, i) => acc + i.open, 0);
+
+            document.getElementById('kpi-eur-total').textContent = formatCurrency(totalEur, 'EUR');
+            document.getElementById('kpi-eur-sub').textContent = `${formatCurrency(paidEur, 'EUR')} bezahlt`;
+            document.getElementById('kpi-open-total').textContent = formatCurrency(openEur, 'EUR');
+
+            document.getElementById('cost-summary-total').textContent = formatCurrency(totalEur, 'EUR');
+            document.getElementById('cost-summary-paid').textContent = formatCurrency(paidEur, 'EUR');
+            document.getElementById('cost-summary-open').textContent = formatCurrency(openEur, 'EUR');
+
+            const paidPct = totalEur > 0 ? ((paidEur / totalEur) * 100).toFixed(1).replace('.', ',') : '0';
+            const openPct = totalEur > 0 ? ((openEur / totalEur) * 100).toFixed(1).replace('.', ',') : '0';
+            document.getElementById('cost-summary-paid-pct').textContent = `${paidPct} % beglichen`;
+            document.getElementById('cost-summary-open-pct').textContent = `${openPct} % ausstehend`;
+
+            renderCostTable();
+
+            const deadlinesGrid = document.getElementById('deadlines-grid');
+            const deadlineItems = [
+                {
+                    date: '13. Dez. 2026 (Morgen!)',
+                    status: 'urgent',
+                    badge: 'Dringend • Stornofrist',
+                    title: 'Riande Aeropuerto Hotel & Casino (Station 1)',
+                    desc: 'Kostenlos stornierbar bis 13.12.2026 (107,00 € bereits bezahlt).'
+                },
+                {
+                    date: '13. Dez. 2026, 23:59 Uhr (Morgen!)',
+                    status: 'urgent',
+                    badge: 'Dringend • Stornofrist',
+                    title: 'Cabañas Los Colibrís Ecolodge (Station 3)',
+                    desc: 'Kostenlos stornierbar bis 23:59 Uhr am 13. Dez. 2026 (143,85 € bezahlt, 122,15 € offen).'
+                },
+                {
+                    date: '18. Dez. 2026, 14:59 Uhr',
+                    status: 'warning',
+                    badge: 'Stornofrist vor Anreise',
+                    title: 'Summit Rainforest & Golf Resort (Station 2)',
+                    desc: 'Kostenlose Stornierung vor 14:59 Uhr am 18.12.2026 (357,58 € All Inclusive bezahlt).'
+                },
+                {
+                    date: '29. Dez. 2026',
+                    status: 'urgent',
+                    badge: 'Zahlungs-To-Do',
+                    title: 'Überweisung Hotel Riu Plaza Panamá (Station 8)',
+                    desc: 'Bitte den fälligen Betrag von 294,28 € bis spätestens 29. Dezember 2026 überweisen!'
+                },
+                {
+                    date: '31. Dez. 2026, 23:59 Uhr',
+                    status: 'warning',
+                    badge: 'Stornofrist',
+                    title: 'Hotel Riu Plaza Panamá (Station 6 & Station 8)',
+                    desc: 'Beide Buchungen (02.01.–04.01. bezahlt 303,54 € und 06.01.–08.01. offen 294,28 €) sind kostenlos stornierbar bis 23:59 Uhr am 31.12.2026.'
+                },
+                {
+                    date: '21. Nov. 2026 (Abgelaufen)',
+                    status: 'expired',
+                    badge: 'Frist abgelaufen',
+                    title: 'Catalinas Hideaway + Coiba Tour (Station 4)',
+                    desc: 'Kostenlose Stornierung war bis 21.11.2026 möglich. 1.575,00 € (1.723 USD) bezahlt; 36,00 € (40 USD) Isla Coiba Park Fee noch offen.'
+                },
+                {
+                    date: '27. Dez. 2026 – 02. Jan. 2027',
+                    status: 'info',
+                    badge: 'Barzahlung vor Ort',
+                    title: 'Las Olas Beach Resort, David / La Barqueta (Station 5)',
+                    desc: '1.108,00 € (1.290 USD bzw. 215 USD/Tag) bar bei Paul vor Ort begleichen.'
+                },
+                {
+                    date: '04. Jan. 2027',
+                    status: 'info',
+                    badge: 'Restzahlung Tour',
+                    title: 'San Blas Inseln (Guna Yala) Tour (Station 7)',
+                    desc: '400,00 € Anzahlung an Lynda bezahlt; 1.148,00 € Tour Rest + 46,00 € Entrance Fee noch offen (gesamt 1.800 USD).'
+                }
+            ];
+
+            deadlinesGrid.innerHTML = deadlineItems.map(item => {
+                const styles = {
+                    urgent: 'border-rose-300 bg-rose-50/40',
+                    warning: 'border-amber-300 bg-amber-50/40',
+                    expired: 'border-slate-300 bg-slate-100/70',
+                    info: 'border-sky-200 bg-sky-50/40'
+                };
+                const badgeStyles = {
+                    urgent: 'bg-rose-600 text-white',
+                    warning: 'bg-amber-500 text-white',
+                    expired: 'bg-slate-600 text-white',
+                    info: 'bg-ocean-600 text-white'
+                };
+
+                return `
+                    <div class="rounded-2xl border p-4 ${styles[item.status]}">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeStyles[item.status]}">${item.badge}</span>
+                            <span class="text-xs font-bold text-slate-700">${item.date}</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">${item.title}</h4>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">${item.desc}</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAll() {
+            renderGantt();
+            renderTimeline();
+            renderMap();
+            renderCostsAndDeadlines();
+            lucide.createIcons();
+        }
+
+        /**
+         * ============================================================================
+         * MODAL & BEARBEITUNGSFUNKTIONEN
+         * ============================================================================
+         */
+        function openStopModal(stopId = null) {
+            const modal = document.getElementById('stop-modal');
+            const form = document.getElementById('stop-form');
+            form.reset();
+
+            if (stopId) {
+                const stop = stops.find(s => s.id === stopId);
+                if (!stop) return;
+                document.getElementById('modal-title').textContent = 'Station bearbeiten';
+                document.getElementById('stop-id').value = stop.id;
+                document.getElementById('stop-name').value = stop.name;
+                document.getElementById('stop-location').value = stop.location;
+                document.getElementById('stop-maps-url').value = stop.googleMapsUrl || '';
+                document.getElementById('stop-start').value = stop.startDate;
+                document.getElementById('stop-end').value = stop.endDate;
+                document.getElementById('stop-lat').value = stop.lat;
+                document.getElementById('stop-lng').value = stop.lng;
+                document.getElementById('stop-cost-amount').value = stop.costAmount;
+                document.getElementById('stop-currency').value = stop.currency;
+                document.getElementById('stop-payment-status').value = stop.paymentStatus;
+                document.getElementById('stop-payment-note').value = stop.paymentNote || '';
+                document.getElementById('stop-cancellation').value = stop.cancellation || '';
+                document.getElementById('stop-activities').value = stop.activities || '';
+            } else {
+                document.getElementById('modal-title').textContent = 'Neue Station hinzufügen';
+                document.getElementById('stop-id').value = '';
+                document.getElementById('stop-start').value = '2026-12-20';
+                document.getElementById('stop-end').value = '2026-12-21';
+                document.getElementById('stop-lat').value = '8.983';
+                document.getElementById('stop-lng').value = '-79.521';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function editActiveStop() {
+            if (activeStopId) openStopModal(activeStopId);
+        }
+
+        function closeStopModal() {
+            const modal = document.getElementById('stop-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveStop(event) {
+            event.preventDefault();
+            const id = document.getElementById('stop-id').value;
+            const startDate = document.getElementById('stop-start').value;
+            const endDate = document.getElementById('stop-end').value;
+
+            if (new Date(endDate) < new Date(startDate)) {
+                showToast('Das Abreisedatum darf nicht vor der Anreise liegen.', 'error');
+                return;
+            }
+
+            const costAmount = parseFloat(document.getElementById('stop-cost-amount').value) || 0;
+            const paymentStatus = document.getElementById('stop-payment-status').value;
+            const existing = id ? stops.find(s => s.id === id) : null;
+
+            const stopData = {
+                id: id || 'stop-' + Date.now(),
+                name: document.getElementById('stop-name').value.trim(),
+                location: document.getElementById('stop-location').value.trim(),
+                googleMapsUrl: document.getElementById('stop-maps-url').value.trim(),
+                startDate,
+                endDate,
+                lat: parseFloat(document.getElementById('stop-lat').value),
+                lng: parseFloat(document.getElementById('stop-lng').value),
+                transportMode: existing ? existing.transportMode : 'car',
+                transportLabel: existing ? existing.transportLabel : 'Eigene Station',
+                costAmount,
+                paidAmount: paymentStatus === 'paid' ? costAmount : (existing ? existing.paidAmount : 0),
+                currency: document.getElementById('stop-currency').value,
+                paymentStatus,
+                paymentNote: document.getElementById('stop-payment-note').value.trim(),
+                cancellation: document.getElementById('stop-cancellation').value.trim(),
+                activities: document.getElementById('stop-activities').value.trim()
+            };
+
+            if (id) {
+                const idx = stops.findIndex(s => s.id === id);
+                if (idx !== -1) stops[idx] = stopData;
+                showToast('Station aktualisiert.');
+            } else {
+                stops.push(stopData);
+                activeStopId = stopData.id;
+                showToast('Neue Station hinzugefügt.');
+            }
+
+            stops.sort((a, b) => new Date(a.startDate) - new Date(b.startDate));
+            saveStops();
+            closeStopModal();
+            renderAll();
+        }
+
+        function openResetModal() {
+            const modal = document.getElementById('confirm-modal');
+            document.getElementById('confirm-action-btn').onclick = () => {
+                stops = JSON.parse(JSON.stringify(DEFAULT_STOPS));
+                activeStopId = stops[0].id;
+                saveStops();
+                closeConfirmModal();
+                renderAll();
+                fitMapToRoute();
+                showToast('Original-Reisedaten der Familie Köhler wiederhergestellt.');
+            };
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /**
+         * ============================================================================
+         * HILFSFUNKTIONEN
+         * ============================================================================
+         */
+        function calculateNights(startIso, endIso) {
+            const s = new Date(startIso + 'T00:00:00');
+            const e = new Date(endIso + 'T00:00:00');
+            return Math.max(0, Math.round((e - s) / (1000 * 60 * 60 * 24)));
+        }
+
+        function formatDateShort(iso) {
+            const d = new Date(iso + 'T00:00:00');
+            return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+        }
+
+        function formatDateWithWeekday(iso) {
+            const d = new Date(iso + 'T00:00:00');
+            return d.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' });
+        }
+
+        function getGoogleMapsUrl(stop) {
+            if (stop.googleMapsUrl && stop.googleMapsUrl.trim() !== '') {
+                return stop.googleMapsUrl.trim();
+            }
+            const query = encodeURIComponent(`${stop.name}, ${stop.location}`);
+            return `https://www.google.com/maps/search/?api=1&query=${query}`;
+        }
+
+        function formatCurrency(amount, currency) {
+            if (currency === 'USD') {
+                return '$' + Number(amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+            return Number(amount).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+        }
+
+        function getStatusBadgeHtml(status) {
+            switch (status) {
+                case 'paid':
+                    return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Bezahlt</span>`;
+                case 'partial':
+                    return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-800">Anzahlung</span>`;
+                case 'cash':
+                    return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Bar vor Ort</span>`;
+                default:
+                    return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800">Offen</span>`;
+            }
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs font-semibold text-white flex items-center gap-2 ${
+                type === 'error' ? 'bg-rose-600' : 'bg-jungle-800'
+            }`;
+            toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.remove();
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
